@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Who Settled Europe?</title>
+<meta name="description" content="Watch hunter-gatherers, farmers, and steppe herders move and mix across Europe over 6,000 years, region by region.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gsharpokie.github.io/ancienteurope/">
+<meta property="og:title" content="Who Settled Europe?">
+<meta property="og:description" content="Hunter-gatherers, farmers, and steppe herders moved and mixed across Europe for 6,000 years. Make a prediction, then watch ancient DNA reshape the map, region by region.">
+<meta property="og:image" content="https://gsharpokie.github.io/ancienteurope/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Who Settled Europe? A map of nine European regions, each a gene pool of 10 tiles, as the first farmers arrive in the Balkans.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@gsharpokie">
+<meta name="twitter:title" content="Who Settled Europe?">
+<meta name="twitter:description" content="Watch ancient DNA reshape Europe's gene pool over 6,000 years, region by region.">
+<meta name="twitter:image" content="https://gsharpokie.github.io/ancienteurope/preview.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%232a2620'/%3E%3Ccircle cx='10' cy='11' r='3' fill='%2319a070'/%3E%3Ccircle cx='16' cy='11' r='3' fill='%23c050be'/%3E%3Ccircle cx='22' cy='11' r='3' fill='%234a90e8'/%3E%3Cpath d='M6 21 Q16 28 26 21 Z' fill='%23e8e2d6'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@700;900&display=swap" rel="stylesheet">
+<style>
+/* Layout: one column. A prediction, then a map of Europe with a gene pool of 10 tiles per region (each = 10% of
+   ancestry). Stepping through time sends newcomers across the map as people (in boats over water); they become tiles when they arrive. Then a sorting game
+   (which came first?), animated bars that answer it, what this can't show, things to ponder, numbers, sources. */
+
+/* Layout: one column. A prediction, then a crowd of 100 figures (each = 1% of Britain's ancestry) that changes as
+   newcomers cross from the continent, a sorting game (which came first?), animated bars that answer it,
+   what this can't show, things to ponder, all the numbers, and sources. */
+:root {
+  --paper: #f4f2ec; --surface: #ffffff; --ink: #2a2620; --muted: #645e54; --line: #ddd7cc;
+  --sea: #dbe6ea; --land: #fbf9f4; --coast: #b9b2a5; --boat: #6b6459; --grid: #e7e2d8;
+  --w0: #0f8a5f; --w1: #b13fb0; --w2: #2a78d6; --w3: #b13fb0; --wheat: #a37000;
+  --good: #1f6f69; --focus: #b5541c; --bar: #57514a;
+  --display: "Libre Franklin", "Segoe UI", system-ui, sans-serif;
+  --body: Aptos, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #141210; --surface: #1d1a17; --ink: #eee9e0; --muted: #b0a89b; --line: #3a352f;
+    --sea: #172126; --land: #302b24; --coast: #6a6256; --boat: #a79f92; --grid: #2f2a25;
+    --w0: #199e70; --w1: #c050be; --w2: #3987e5; --w3: #c050be; --wheat: #e2ad2e;
+    --good: #5fc2b8; --focus: #f0935a; --bar: #bdb5a8; color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--paper); color: var(--ink); font-family: var(--body); font-size: 1.05rem; line-height: 1.55; }
+.wrap { max-width: 42rem; margin: 0 auto; padding: 2rem 1rem 3rem; display: grid; gap: 1.6rem; }
+.wrap-main { display: grid; gap: inherit; min-width: 0; }
+header { display: grid; gap: .45rem; }
+.kicker { font-size: .85rem; color: var(--muted); }
+.kicker a, footer a, .notes a, .prose a { color: var(--ink); }
+h1 { font-family: var(--display); font-weight: 900; font-size: clamp(2.2rem, 8vw, 3.4rem); line-height: 1; margin: 0; letter-spacing: -.02em; }
+h2 { font-family: var(--display); font-weight: 700; font-size: 1.4rem; line-height: 1.2; margin: 0; text-wrap: balance; }
+h3 { font-family: var(--display); font-weight: 700; font-size: 1.15rem; line-height: 1.25; margin: 0; }
+.lede { margin: 0; max-width: 60ch; color: var(--muted); }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 1.4rem; display: grid; gap: 1rem; min-width: 0; }
+@media (max-width: 420px) { .card { padding: 1.1rem; } }
+.q { font-size: 1.15rem; font-weight: 600; margin: 0; text-wrap: balance; }
+.sub { margin: 0; color: var(--muted); font-size: .95rem; max-width: 62ch; }
+.then { margin: 0; padding: .7rem .9rem; border-left: 4px solid var(--good); background: var(--paper); border-radius: 0 8px 8px 0; max-width: 62ch; }
+.choices { display: grid; gap: .45rem; }
+.choices button { font: inherit; text-align: left; padding: .6rem .9rem; border-radius: 10px; border: 1px solid var(--muted); background: transparent; color: var(--ink); cursor: pointer; }
+.choices button[aria-pressed="true"] { border: 2px solid var(--ink); font-weight: 600; }
+.choices button:disabled { cursor: default; }
+.primary { font: inherit; font-weight: 600; padding: .65rem 1.2rem; border-radius: 10px; border: 1px solid var(--ink); background: var(--ink); color: var(--paper); cursor: pointer; }
+.primary:disabled { opacity: .45; cursor: default; }
+.step { font: inherit; font-weight: 600; font-size: .95rem; padding: .6rem .9rem; border-radius: 10px; border: 1px solid var(--ink); background: transparent; color: var(--ink); cursor: pointer; }
+.step:disabled { opacity: .4; cursor: default; }
+.step[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.linkish { font: inherit; font-size: .9rem; background: none; border: none; padding: 0; color: var(--muted); text-decoration: underline; cursor: pointer; }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; }
+@media (max-width: 420px) { .row { gap: .5rem .6rem; } .row .primary, .row .step { padding: .55rem .7rem; font-size: .92rem; } }
+button:focus-visible, input:focus-visible, a:focus-visible, summary:focus-visible, .tablewrap:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+/* crowd */
+.stagehead { display: grid; gap: .15rem; }
+.when { font-size: .85rem; color: var(--muted); font-weight: 600; letter-spacing: .02em; text-transform: uppercase; }
+.scene { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--sea); max-width: 30rem; width: 100%; justify-self: center; }
+#scene { display: block; width: 100%; height: auto; }
+#scene .land { fill: var(--land); stroke: var(--coast); stroke-width: 1; }
+#scene text { font-family: var(--body); font-size: 13px; font-weight: 600; fill: var(--muted); }
+.caption { margin: 0; max-width: 60ch; min-height: 6.2em; }
+@media (min-width: 560px) { .caption { min-height: 4.7em; } }
+.tally { margin: 0; padding: 0; list-style: none; display: grid; gap: .15rem; font-variant-numeric: tabular-nums; }
+.tally li { display: grid; grid-template-columns: 1.4rem 1fr auto; align-items: center; gap: .5rem; padding: .3rem 0; border-bottom: 1px solid var(--line); }
+.tally li:last-child { border-bottom: 0; }
+.tally svg { width: 1.25rem; height: 1.7rem; display: block; }
+.tally .nm small { color: var(--muted); font-size: .85rem; }
+.tally .ct { font-weight: 700; text-align: right; }
+@media (max-width: 480px) { .tally .nm small { display: block; } }
+.tallyhead { margin: 0; font-weight: 600; }
+.verdict { margin: 0; padding: .8rem 1rem; border: 2px solid var(--ink); border-radius: 10px; display: grid; gap: .5rem; }
+.verdict p { margin: 0; max-width: 60ch; }
+.verdict .big { font-weight: 700; font-size: 1.1rem; }
+
+/* sorting game */
+fieldset { border: 0; padding: 0; margin: 0; min-width: 0; display: grid; gap: .45rem; }
+legend { padding: 0; font-weight: 700; margin-bottom: .15rem; }
+.sorts { display: grid; gap: 1.1rem; }
+.seg { display: flex; flex-wrap: wrap; gap: .4rem; }
+.seg label { position: relative; cursor: pointer; }
+.seg input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.seg span { display: inline-block; padding: .42rem .75rem; border-radius: 10px; border: 1px solid var(--ink); font-weight: 600; font-size: .92rem; }
+.seg input:checked + span { background: var(--ink); color: var(--paper); }
+.seg input:focus-visible + span { outline: 3px solid var(--focus); outline-offset: 2px; }
+.seg input:disabled, .seg input:disabled + span { cursor: default; }
+.seg label.right span { box-shadow: 0 0 0 3px var(--good); }
+.fb { margin: 0; font-size: .95rem; max-width: 60ch; }
+.fb strong { color: var(--ink); }
+.score { margin: 0; font-weight: 700; }
+
+/* bars */
+.slider { display: grid; gap: .35rem; }
+.slider label { font-weight: 600; }
+.slider .now { font-family: var(--display); font-weight: 700; font-size: 1.25rem; }
+.slider input[type=range] { width: 100%; accent-color: var(--ink); height: 1.6rem; }
+.bars { display: grid; gap: .85rem; }
+.bar-row { display: grid; grid-template-columns: 1fr auto; gap: .2rem .6rem; align-items: baseline; }
+.bar-row .bl { font-weight: 600; }
+.bar-row .bv { font-weight: 700; font-variant-numeric: tabular-nums; }
+.bar-row .bt { grid-column: 1 / -1; height: 1.15rem; background: var(--grid); border-radius: 4px; position: relative; overflow: hidden; }
+.bar-row .bt::after { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; background: var(--surface); }
+.bar-row .bf { display: block; height: 100%; background: var(--bar); border-radius: 0 4px 4px 0; transition: width .45s ease; }
+@media (prefers-reduced-motion: reduce) { .bar-row .bf { transition: none; } }
+.halfnote { font-size: .82rem; color: var(--muted); margin: -.4rem 0 0; text-align: center; }
+.takeaway { margin: 0; max-width: 60ch; }
+
+.prose p, .prose ol, .prose ul { margin: 0 0 .7rem; max-width: 62ch; }
+.prose li { margin-bottom: .4rem; }
+.cant { border: 2px solid var(--ink); }
+.cant ul { margin: 0; padding-left: 1.2rem; display: grid; gap: .6rem; max-width: 62ch; }
+.tablewrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; font-size: .92rem; }
+th, td { text-align: right; padding: .4rem .45rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+th:first-child, td:first-child { text-align: left; }
+thead th { font-size: .8rem; color: var(--muted); font-weight: 600; }
+tbody th { font-weight: 400; }
+td .n { color: var(--muted); font-size: .85em; }
+details.card > summary { list-style: none; cursor: pointer; color: var(--ink); font-size: 1.05rem; display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem 1rem; }
+details.card > summary::-webkit-details-marker { display: none; }
+details.card > summary h2 { display: inline; }
+details.card > summary h2::before { content: ""; display: inline-block; width: .45em; height: .45em; border-right: .14em solid currentColor; border-bottom: .14em solid currentColor; transform: rotate(-45deg); margin: 0 .55em .12em .05em; vertical-align: middle; }
+details.card[open] > summary h2::before { transform: rotate(45deg); }
+details.card > summary .sub { text-decoration: underline; }
+details.card[open] > summary .sub { display: none; }
+details.card { display: block; }
+details.card > * + * { margin-top: 1rem; }
+.notes { font-size: .88rem; color: var(--muted); }
+.notes p { margin: 0 0 .6rem; }
+.notes { min-width: 0; }
+.notes p { overflow-wrap: anywhere; }
+footer { font-size: .85rem; color: var(--muted); }
+.hidden { display: none !important; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.controls { position: sticky; bottom: 0; z-index: 5; background: var(--surface); margin: 0 -1.4rem; padding: .7rem 1.4rem; border-top: 1px solid var(--line); }
+@media (max-width: 420px) { .controls { margin: 0 -1.1rem; padding: .6rem 1.1rem; } }
+details.genes > summary { cursor: pointer; color: var(--muted); font-size: .95rem; text-decoration: underline; width: fit-content; }
+details.genes[open] > p { margin-top: .4rem; }
+details.a11y { font-size: .88rem; color: var(--muted); }
+details.a11y > summary { cursor: pointer; color: var(--ink); font-weight: 600; width: fit-content; text-decoration: underline; text-underline-offset: 3px; }
+details.a11y[open] > summary { margin-bottom: .5rem; }
+details.a11y p, details.a11y ul { margin: 0 0 .6rem; max-width: 62ch; }
+details.a11y ul { padding-left: 1.2rem; }
+details.a11y li { margin-bottom: .3rem; }
+details.a11y a { color: var(--ink); overflow-wrap: anywhere; }
+.ask { margin: 0; font-weight: 600; }
+
+.mapwrap { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--sea); }
+@media (max-width: 520px) { .mapwrap { margin: 0 -1.1rem; border-radius: 0; border-left: 0; border-right: 0; } }
+#emap { display: block; width: 100%; height: auto; }
+#emap .land { fill: var(--land); stroke: var(--coast); stroke-width: .8; }
+#emap .pbg { fill: var(--surface); fill-opacity: .88; stroke: var(--coast); stroke-width: 1.2; }
+#emap .plate { cursor: pointer; }
+#emap .plate.held .pbg { stroke-dasharray: 5 4; }
+#emap .plate.sel .pbg { stroke: var(--ink); stroke-width: 2.6; }
+#emap .plate:focus { outline: none; }
+#emap .plate:focus-visible .pbg { stroke: var(--focus); stroke-width: 4; }
+#emap .plabel { font-family: var(--body); font-weight: 700; font-size: 27px; fill: var(--ink); paint-order: stroke; stroke: var(--land); stroke-width: 5px; stroke-linejoin: round; }
+@media (min-width: 620px) { #emap .plabel { font-size: 18px; stroke-width: 4px; } }
+#emap .other { fill: none; stroke: var(--muted); stroke-width: 1.7; }
+#emap .prop { fill: none; stroke: var(--ink); stroke-width: 1.25; stroke-linecap: round; stroke-linejoin: round; }
+#emap .prop.thin { stroke-width: .7; }
+#wanderers { transition: opacity .5s; }
+#emap .propf { fill: var(--ink); stroke: none; }
+#emap .wheat { fill: var(--wheat); stroke: none; }
+#emap .wheat-s { fill: none; stroke: var(--wheat); stroke-width: 1.3; stroke-linecap: round; }
+.tile rect { stroke: var(--surface); stroke-width: 1.2; }
+.tile .mark { fill: var(--surface); stroke: none; }
+.tile.other rect { fill: var(--surface); stroke: var(--muted); stroke-width: 1.7; }
+.tile.other .mark { fill: none; stroke: var(--muted); stroke-width: 1.5; }
+.legend { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: .3rem 1.1rem; font-size: .92rem; }
+.legend li { display: inline-flex; align-items: center; gap: .35rem; }
+.legend svg { width: 1.2rem; height: 1.2rem; flex: none; }
+.legend .other { fill: none; stroke: var(--muted); stroke-width: 1.7; }
+.nowline { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem .8rem; }
+.nowline .now { font-family: var(--display); font-weight: 700; font-size: 1.35rem; }
+.story { margin: 0; max-width: 60ch; min-height: 4.7em; }
+@media (max-width: 520px) { .story { min-height: 6.3em; } }
+.detail { margin: 0; padding: .6rem .8rem; background: var(--paper); border-radius: 8px; font-size: .95rem; min-height: 3.9em; }
+input[type=range].time { width: 100%; accent-color: var(--ink); height: 1.6rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kicker">By Gwen Sharp · <a href="https://x.com/gsharpokie">@gsharpokie</a></div>
+    <h1>Who Settled Europe?</h1>
+    <p class="lede">Three groups of people, arriving thousands of years apart. DNA from ancient skeletons shows how they spread and mixed.</p>
+  </header>
+  <main class="wrap-main">
+
+  <section class="card" id="predict" aria-labelledby="predQ">
+    <p class="then">By about 6500 BCE, farmers from Anatolia (today’s Turkey) had crossed into the Balkans, in southeastern Europe. Everywhere else in Europe, people lived by hunting and gathering.</p>
+    <p class="q" id="predQ">How long did it take the farmers’ descendants to reach Britain?</p>
+    <div class="choices" id="predChoices" role="group" aria-labelledby="predQ">
+      <button type="button" data-i="0" aria-pressed="false">About 100 years</button>
+      <button type="button" data-i="1" aria-pressed="false">About 500 years</button>
+      <button type="button" data-i="2" aria-pressed="false">About 2,500 years</button>
+      <button type="button" data-i="3" aria-pressed="false">About 5,000 years</button>
+    </div>
+    <div class="row" id="predRow"><button type="button" class="primary" id="go" disabled>Watch what happened</button><button type="button" class="linkish" id="skip">Skip the prediction</button></div>
+  </section>
+
+  <section class="card hidden after" id="map" aria-labelledby="mapHead">
+    <h2 id="mapHead">Watch Europe change</h2>
+    <p class="sub">Newcomers travel on foot or by boat. Once they arrive, they become tiles in a region’s gene pool. Each tile stands for 10% of the ancestry of everyone living there, not 10% of the people.</p>
+    <ul class="legend" id="legend"></ul>
+    <div class="nowline"><span class="now" id="nowLabel"></span></div>
+    <p class="story" id="story" aria-live="polite"></p>
+    <div class="mapwrap">
+      <svg id="emap" viewBox="0 0 800 525" role="group" aria-label="Map of Europe with nine regions. Each region is a button showing 10 tiles.">
+        <path class="land" d="M434.3,128.1L435,128.5L435.5,128.3L436.1,128L437.4,128.2L440.5,130.1L440.8,130.6L439.1,131L438.7,131.6L438.3,132.1L437.8,132.3L437,133.2L436,134.1L435.8,134.6L433.7,134.7L432.6,135.1L431.7,136.1L431.5,137.9L430.9,139.4L430.2,140L429.5,140.1L429.3,139.5L429.4,139L430.7,136.9L431,136.2L430.3,136L429.6,135.3L428.2,134.6L427.9,133.9L428.2,133.9L428.5,133.6L428.8,133.1L429,132.4L427.8,130.6L428.3,130.3L429,130.3L429.7,130.8L430.5,130.2L430.8,130.1L431.4,130.3L431.8,129L433.1,128.5L433.7,128.1ZM474.7,515.9L475.6,516L476.9,515.9L477.2,515.7L477.9,514.7L478.9,514.6L479.4,515.5L478.5,516.1L478.2,516.3L478.5,516.5L479.3,516.8L480.3,516.6L480.4,517.4L480.7,518L481.2,518.3L481.8,518.3L483.1,518.1L484.3,517.8L485.5,517.2L486.8,516.8L490.7,516.7L492.2,517.7L494.9,517.6L497.4,517.9L498.7,517.4L500.9,516.8L501.3,517.1L501.2,519.6L501.4,520.2L502.1,520.5L502.6,520.3L503.4,519.4L505.2,518.6L507.1,518.4L508.6,516.7L509.1,516.6L508.9,517.3L508.8,519.2L508.5,520.3L508.5,521.2L507.4,521.7L505.8,522L502.7,522.1L499.7,522.7L494.1,524L488.5,524.9L487.7,524.7L487.7,523.7L487.4,523L487.1,522.5L485.3,522.2L483.6,521.6L477,521L475.4,520.7L472.9,521.1L472,521.2L471.4,520.8L470.9,520.2L470.6,518.3L470.8,516.2L471.2,515.7L471.5,516.3L472.2,516.5L472.8,515.8L472.7,514.9L472.9,514.1L473.4,514.4L473.8,515.6ZM465.1,458.9L465.9,460.7L466.6,461.3L468.2,461.9L468.9,462L471.4,463.1L474.4,463.1L474.8,463.4L475.2,464.4L475.9,465.2L476.1,465.8L475.8,466.5L476.4,468.6L477.3,470.5L478.5,471.3L479.9,471.5L481.2,471.4L481.6,471.8L481.6,473.5L481.1,474.2L480.6,474.4L480.2,474.3L479.8,473.9L479.4,473.7L478.6,473.8L478,473.1L476.6,472.3L476.3,471.7L476.2,470.8L475.5,470.2L474.9,469L474.3,468.7L474,468.1L473.9,467.9L471.9,467.9L470.2,468L468.7,467.4L468.2,465.6L467.3,465.1L466.6,464.7L466.1,464L464.6,462.8L463,461.7L461.6,461.1L460,460.7L458.8,461.4L458.1,461.3L457.9,460.9L459.5,460L461.5,458.4L462.9,457.9L463.6,457.8ZM619.8,494.2L613.7,500.7L613.5,502.3L614,503.2L615.2,504.3L615.5,504.5L616.1,505.4L614.5,506L613,506.4L612.1,506.5L611.3,506.7L609.3,509.9L608,511.1L606.5,512L604.9,512.6L604.1,512.8L603.4,513.3L603,514L603.1,514.7L603,515.2L602.1,515.3L601.5,514.4L600.8,514L599.2,514.6L598.4,514.7L595.7,514.2L594.9,514L594.2,513.3L592.4,510.6L591.9,508.5L593.2,508.8L594.2,508L595.2,506.6L596.4,506L597.3,506L598.1,506L599.5,505.4L599.9,503.7L599.8,501.8L602.3,501.8L604.9,501.6L607,501.3L609,500.6L614.8,497.3L616.3,495.8L617.3,495.2L619,493.8L620.8,492.8ZM403.3,142.6L402.5,143L402.1,144.2L401.5,144.4L401,144.8L400.8,148.6L401.9,150L401.3,150.2L400.7,150.6L400.4,151.3L400,152.7L398.5,153.5L398,154L397.2,155.3L396.7,157.2L395.9,157.9L394.9,158.1L395.5,156.6L396.2,155.4L395.5,154.6L395.1,153.2L394.6,152.2L395,151.1L394.8,149.2L394.8,147.4L395.4,146.5L396.2,145.7L397.3,144L398.4,142.8L400.1,142.2L400.9,142.7L401.2,141.6L401.7,141.3L402.2,141.6ZM342,175.4L341.8,177.1L341.6,177.6L341.2,177.8L340.2,178.1L339.3,178.5L338.5,179.3L338.2,180.5L338.7,181.4L339.7,182L339.8,183.7L338.9,184.4L336.6,185.1L336.2,187L336.1,188.6L336,189.8L335.7,191.3L333.8,191.9L332.8,189.4L332.9,188.4L332.6,187.3L332.7,186.3L332.4,184.8L330.7,184.2L330,184.1L329.1,184.3L328.9,184.1L327.9,181.9L328.4,179.7L327.9,178.4L327.9,177.9L327.9,177.3L327.5,176.8L326.9,176.5L326.8,175.2L327.5,174.9L329.1,175.2L329.6,175.2L330.1,175L331.6,172.9L331.6,172.5L331.8,171.9L333.3,171.8L333.9,172.6L333.6,174L333.5,175.6L334.4,176.2L334.7,176.3L335.2,175.1L335.5,174.5L335.9,174.2L336.1,173L336,172.3L335.6,171.8L337.3,170.5L339.1,169.5L340.1,169.5L341.1,169.9L341.9,170.3L342.4,170.7L342.7,171.2L342,172.4L341.7,173.1ZM323.4,176.7L323.7,177.6L324,179.6L324.6,181.7L324.2,182.6L324.3,183.7L323.9,184.9L322.3,186.1L320.5,186L318.7,185.1L316.3,183.6L316.2,182.8L315.9,182.4L315.5,180.2L315.8,177.5L317.1,177.3L320,176.4L320.6,176.6L321.2,177.4L322,177.5L323.2,176.6ZM201.2,428.9L202.4,429.7L203.7,429.5L204.4,429.8L205,430.2L205,431.3L204.2,432.3L203.2,433.3L202.2,434.5L201.3,435.9L200,436.6L198.8,436.9L196.8,435.3L195.6,434.8L195.3,434.3L195.3,432.6L194.8,431.9L194,431.5L193.2,431.8L192,432.5L191.6,431.5L190.9,431.2L190.7,430.6L190.8,429.9L196.8,427L198.5,426.4L201.9,426L202.4,426.2L201.9,426.8L201.8,427L202.2,427.4L202,427.9L201.5,428.2ZM766.3,281.2L766.1,281.8L765.5,282L763.7,280.8L763.3,279L763.5,278.5L764,278L764.2,278.3L763.8,279.5L764.1,280.4L765.2,281.2ZM766.9,278.7L766.6,279.1L765.9,278.2L766,277.2L766.5,276.8L766.9,278.2ZM286.5,423.2L287.1,424.4L288.1,428.9L288.1,429.9L287.7,430.8L287.3,431.5L285.6,433.5L285.7,435.4L286.1,436.6L286.1,437.9L285.6,439.4L283.8,448.8L283.2,450.5L282.8,451.9L281.7,452.3L280.5,451.6L278.9,450.6L278.2,450.6L277.4,450.8L276.8,450.5L276.3,449.9L275.5,453.2L274.6,454.4L273.4,455.1L272.3,455.1L271.3,454.7L270.4,454.6L269.7,453.9L269.3,452.7L268.6,451.2L267.9,449.5L268,448.1L268.2,444.9L268.5,444.2L268.9,443.6L269.3,442.2L269.3,440.9L269.6,440.5L270.1,441L270.5,440.9L270.5,440.3L270.8,439.1L270.2,438.1L269.1,437.6L269.1,436.6L269.3,435.6L270,435L270.3,434.1L270.7,431.4L269.9,430.3L269.8,428.7L269.5,427.7L268.9,426.7L268.2,425.8L267.7,424.9L267.9,422.9L268.3,421.3L268.7,420.6L269,420.7L269.7,421.7L270.3,421.9L271.7,422.3L273,422.2L274.7,421.6L276.4,420.9L278.9,418.5L280.3,418.1L281.1,417.5L281.5,416.5L282.1,416.4L282.7,417.4L283.5,417.6L284.8,418.5L285.2,419.3L285.6,420.2L286.1,420.7L286.5,420.9L286.6,421.2L286.2,421.3L285.6,422.3L285.9,422.6ZM288,390.7L287.4,393.2L287.5,393.9L287.9,394.5L288.1,395.1L287.8,401.7L287.6,402.2L285.8,404.7L285.4,405.4L285,408.7L284.6,409.5L284,410.3L282.8,413L281.8,414.2L279.6,412.3L278.3,411.5L277.8,410.7L277.4,410.2L277.7,409.6L278.4,409L278.6,408.4L277.2,407.6L276.6,407.1L276.6,406.4L277.3,405.4L277.1,404.4L276.3,404.4L275.7,404.2L275.7,403.7L276.2,403.1L276.9,402.4L277,401.5L276.3,401.1L275.7,400.2L275.6,399.3L276.2,398.7L277,398.3L276.6,397.3L276.1,397.2L275.8,396.9L276.1,396.5L276.9,395.9L278,393.9L279.4,393.1L281.7,392.7L282.3,392.5L282.9,391.9L283.6,391.5L284.3,391.6L285,392L285.4,392.3L285.8,392.1L286.1,391.2L286,390.4L286.4,388.2L286.9,387L287.6,387L288.1,387.8L288,388.3L288,389.8ZM361.2,473.3L360.3,475.2L359.8,476L356.4,480.5L356.1,481.6L355.8,482.7L355.4,483.7L354.9,484.7L354.5,485.9L354.5,487.3L354.6,488L355,488.5L355.6,488.9L356.1,489.6L355.3,490.2L356.1,491.4L356.8,492.1L356.9,492.8L356.8,493.5L355.3,494.8L354.7,495.5L354.3,496.3L354.1,497.2L354.2,498.1L354.2,498.9L352.7,498.7L351.2,498.1L349.6,498.3L347.5,497.3L346.7,497.1L346,496.7L344.2,493.7L342.8,492.4L341.3,491.3L339.7,491.2L338.1,491.2L336.7,490.6L333.9,488.4L330.9,486.6L329.7,485.5L329.1,484.8L328.5,484.3L326.7,483.7L325.2,482.5L324.5,482.4L323,482.5L322.2,482.3L321.5,481.9L320,480.5L319.1,478.7L318.9,477.9L319.7,476L320.7,474.1L321.4,473.6L322.3,473.3L322.8,472.8L323.3,472.1L324.7,474.2L325.4,474.7L326.1,474.7L327.4,474.1L327.5,473.3L329,472.3L330.7,472.4L331.5,472.7L331.9,473.6L332.6,473.9L333.3,474.1L335.8,476L336.5,476.3L337.2,476.4L339.2,475.7L340.7,475.5L343.9,476.1L345.6,475.7L346.8,475.7L348.6,475.2L350,474.1L350.7,473.9L351.4,473.8L353.3,473.9L355.1,474.3L355.9,474L356.5,473.3L357.3,473L358.1,473.3L360.3,472.1L361.2,472.1L362,472.6ZM209.9,104.2L209.5,105.5L209.3,105.9L208.9,106.3L208,107.1L205.9,107.9L201.8,109.9L199.5,110.9L199,111.5L198.5,112.5L199.6,113L199.9,113.5L199.5,113.9L197.3,115.2L196.2,116.7L197.5,117L198.6,117L201,116.7L203.2,116.5L204.1,116.7L205.8,117.9L206.2,118L207,118L207.8,118.2L213,119.9L214.6,120L215.5,120.7L216,122L216.2,124.1L216.1,124.4L215.3,125.2L214.1,126L212.9,127.3L212.5,128.1L212.1,129L211.6,129.7L208.9,133.2L206.8,134.9L205.7,136.3L204.5,137.2L203.5,137.8L202.5,138L199.9,137.9L199.1,138L198.1,138.5L197.1,138.6L198.1,138.8L199.2,138.7L201.1,139.1L202.8,141L202.2,142L201.1,142.6L199.2,142.2L196.9,143.5L195.9,143.8L194.9,143.9L193.9,143.4L192.1,142.4L191.4,141.6L192,142.7L192.7,143.4L197.4,145.9L197.7,145.9L199.6,145.3L201.8,145.9L205.3,149.1L206,151L207.1,153.7L207.7,154.8L208.2,155.8L208.3,157.1L208,161.2L207.8,165.3L207.9,169.8L208.1,171.1L208.6,172.1L211.9,174.9L212.5,175.7L213.5,177.9L214.4,180.2L215.3,182L216.4,183.5L215.6,184L214.8,184.8L214.9,186.2L215.1,187.6L215.7,189.9L216.2,192.4L215.9,192L215.6,191.7L215,191.6L214.5,191.4L213.7,190.4L213,189.3L211.1,189.2L210.1,188.8L209.2,188.6L210.8,189.5L212.6,190L215.7,194.7L216.6,197.3L216.7,200.4L215.8,201.5L214.7,202.1L213.6,202.9L212.6,203.8L214.5,206L215,206L215.6,205.9L216.2,205.5L217.4,204.4L217.9,204L219.4,204.2L220.6,204.6L221.7,205.2L222.8,205.3L224.8,206.4L225.7,207.2L227.9,210.1L228.2,211.5L228.1,213.2L227.8,215L226.9,216.6L226,217.9L225.3,219.8L224.9,220.5L224.4,220.9L222.6,222.1L221.5,222.5L221.1,222.1L220.7,222.1L220.6,222.4L220.8,223.3L220.6,224.3L219.6,224.8L218.6,224.8L217.3,224.1L214.9,224.9L216.2,225.9L216.3,226.7L215.7,227.9L214.6,228.2L213.5,228.2L212.4,228L211.5,228.1L210.5,228.5L211.6,228.4L212.3,228.9L212.5,230L212.9,230.4L214.9,231.4L216.1,231.7L218.7,232L219.8,232.3L220.2,232.6L220,233.4L219.4,235.5L218.9,235.9L215.2,236.9L214.2,238L213.9,238.7L212,238.1L210.9,238.7L209.2,238.9L207.8,239.1L206.5,239.6L205.4,239.5L201.4,237.6L198.8,237.1L195.2,236.9L194.4,236.5L193.2,235.5L192,234.7L190.5,234.1L189.3,233L189.8,234.5L187.6,235.2L186.7,235.2L185.8,234.9L183.9,234.8L182.2,234.1L182.3,235.1L182.5,235.9L182.1,236.1L181.7,236.1L178.6,234.6L178.1,234.6L177.6,235L176.5,234.4L175.6,233.2L174.5,232.3L173.4,231.6L172.3,231.4L167.8,231.6L166.5,232.7L165.5,234.6L164.4,236.1L163,237.1L161.8,237L161,235.7L159.3,234.1L158.7,233.1L158.5,233L158.2,233.2L157.3,233.3L156.5,233L155.1,232.9L152.6,233L151.5,233.3L149,234.2L148.5,234.5L147.3,235.8L146.1,235.7L145.4,234.4L144.4,233.7L143.1,233.6L142.2,233.9L142,233.4L142.3,232.5L143.5,231.7L146.1,231.7L148.8,230.3L150.2,229.3L150.8,228.8L151.4,228.5L152.1,228.5L152.7,227.8L156.5,225.5L157,224.9L157.5,223.7L158.1,222.5L160.7,222.4L162.6,220.1L162.9,220L166.3,220.5L168.6,221.2L170.8,222.5L172,222.9L173.2,223L174.4,222.6L176.8,220.5L178,219.7L179.4,218.9L180.7,218.1L182.9,216.4L181.6,216.8L179.9,217.6L179,218.1L176.4,218.1L175.2,218.5L172.9,219.5L172.6,219.6L170,218.4L168.6,215.7L167.6,214.5L167.1,214.2L166.5,214.3L165.2,214.2L164,213.8L164.9,213L165.9,212.7L164.2,211.8L163.8,211.3L163.4,210.5L162,210L161.3,209.9L159.8,210.4L157.7,210.7L155.9,208.7L155.7,208L156,206.9L156,206L155.5,205.5L156.6,204.6L157.8,204.2L160.1,204.1L163.8,203.3L165.8,203.1L167.8,202.3L168.7,201.7L169.6,200.8L170.4,199.6L171.5,198.7L170.9,198.3L170.8,197.3L171.2,196.6L171.7,195.9L171.7,194.9L171.6,193.8L171.8,193.1L172.2,192.3L170.9,192L169.6,191.8L168.3,192L167,192.4L166,192.3L166.2,191.7L166.9,191L168.3,190.3L169.8,189.8L170.4,189.2L171,188.5L171.8,188.1L173.7,187.3L177,186.9L177.4,186.9L178.5,187.4L179.7,187.6L180.8,187.4L181.8,187.5L183.6,189.6L183.6,187.2L184.7,187L185.5,189.4L186,189.8L187.2,189.8L186.8,189.3L186.4,189.2L185.8,188.7L185.5,187.9L185.1,185.6L185.6,184.4L186.5,183.4L187.6,182.4L187.1,182L186.7,181.4L187,180.3L187.4,179.3L188.9,178.8L189.6,177.5L190.3,176.1L190.3,175.3L189,175.1L188.4,175.2L187.7,175.5L187.2,175.3L186.3,173.2L185.8,171.7L185.1,168.6L185.4,167L187.6,164L190.1,162.3L192.5,162.2L192.1,162L188.9,160.9L187.7,160.9L186.4,161.5L185.8,161.6L185.2,161.5L184.5,161.8L183.8,162.2L183.1,162.4L182,162L181.5,162L181.2,161.5L181.1,160.8L180.7,160.5L180.2,160.5L179,161L177.8,161.2L176.8,160.3L175.5,158.8L175.1,159.1L174.5,159.8L173.8,161.1L173.1,159.6L172.7,157.7L172.7,156.6L173,155.5L173.7,155.2L174.1,155.8L175.8,153.5L178.6,150.6L179.5,149.8L180.3,148.7L180.5,147.8L180.4,147L179.5,144.9L179.9,143.5L180.6,142.1L181.3,141.3L181.5,141.2L183.5,141.9L182.9,141.1L181.8,139.3L182,138.8L182.8,137.7L182.6,137.8L182.1,138.2L180.9,139.4L180.4,139.6L179.2,139.6L178.8,140.2L178.6,140.3L178,140.2L177.6,140.8L177.5,140.8L177.5,140.1L177.9,138.9L178.5,137.9L179.2,137.3L181.4,135.9L180.5,136.2L178.1,137.4L176.8,138.2L176.5,138.5L176.3,138.8L176.1,139.2L175.9,141.3L175.4,142.2L171.8,147.8L171.3,148.4L170.9,148.6L170.6,148.6L169.9,148.2L169.7,147.6L169.9,147.1L170.3,146.4L172,143.7L172.5,143L173.2,142.4L174.5,141.3L174.6,141.3L173.9,141.3L173.6,141.1L173.6,140.8L175,137L175.9,135.8L176.8,134L177.7,132.6L178.6,131.6L179.5,130.2L180.3,129.7L180.8,128.8L181.8,127.9L182.6,126.9L182.3,126.9L178.3,128.9L177.3,129.2L176.3,128.7L175.6,128.1L175.2,127.1L175.4,125.7L174.7,125.4L174.1,124.9L174.2,124.7L175.3,124.3L176.8,124.5L178.5,123.8L177.6,122.6L177.8,122.4L179,122L181.1,120.2L182.1,118.2L181.8,117L181.8,116.3L180.9,115.1L181,114.1L181.4,113.7L181.9,113.3L182.6,113.1L183.7,113.1L183,112.4L182.9,111.8L182.8,111.1L183,110.6L184.1,109L184.6,108.4L185.4,107.6L187.5,108.4L187.9,108.1L188.2,108.1L189.2,108.9L189.1,108.4L188.1,105.6L188.1,105.2L189,104.2L189.2,103.6L189.4,103L189.7,102.7L190.3,102.6L192.1,103.2L192.5,103.2L192.6,102.5L192.4,101.7L192.6,101L192.9,100.5L193.3,99.4L193.5,98.9L194.2,98.3L194.6,98.2L195.1,98.2L196,98.8L196.2,99.2L196.4,100L196.7,100.1L198.2,99.7L198.6,99.7L198.7,100.7L201,100.7L203.9,101.2L205.7,101.3L207.5,101.7L209.3,101.6L210.9,102.4L210.9,102.7L210.7,103.1ZM155.2,148.1L155.9,148.5L156.7,148.2L158.1,146.8L158.6,146.9L159.2,147.2L160.4,147.4L162.7,147.4L163.6,147.7L164.7,148.5L165.6,148.8L166.1,150.3L165.9,152.3L166.3,154.5L167.1,156.6L166.9,157.5L166.2,157.9L164.9,158.2L164.7,158.9L165.5,158.8L166.1,158.8L167.5,159.5L167.8,160.4L167.7,161.5L167.7,162.4L167.2,163.3L166.9,162.9L166.8,161.9L166.5,161.4L166.1,161L165.9,162.3L165.3,163.8L165.4,164L166.1,164.3L165.1,165.7L164,165.8L162.9,165.6L162.4,166.1L162,166.7L161,167.6L160.1,168L159.2,167.5L158.4,166.7L158.6,167.4L158.6,168.1L157.8,168L157.1,167.7L156.7,167.9L156.4,168.7L156.3,169.7L156.6,170.5L156.4,172.2L156.1,174L156.3,175.2L155.9,176.5L155.6,177.1L155.4,178.2L155,178.6L154.8,179.7L154.6,182.1L154.5,183.3L153.7,186L153,186.9L152.1,187.6L151.3,188.6L150.7,189.7L149.8,191.6L147.8,193.5L147.1,193.9L146.3,194L147.1,196L145.8,196.4L144.5,196.2L143.3,195.3L142.5,195.1L141.5,195.3L141.1,195.5L141,195.3L140.9,193.8L140.1,195L139.2,195.2L137.9,194.6L135.6,194.2L134.6,194.3L134.1,194.8L133.5,195.4L133.1,195.6L132.6,195.7L130.7,195.6L130.3,195.7L129.1,196.5L127.9,196.8L127,196.7L126.5,195.7L126.3,195.2L126,194.9L124.9,194.5L125.1,194.8L125.2,195.4L125,196.3L124.5,197.1L123.8,197.3L123.1,197.1L121.7,197.6L120.2,197.3L119.1,197.9L113.9,197.4L113.6,197.3L113.1,196.7L112.5,196.3L111.7,196.1L109.5,196.1L108.6,195.6L110.6,194.2L112.6,193.8L112.8,193.6L112.3,193.3L109,192.7L107.7,192.9L106.6,192.6L107.4,191.9L109.3,191.3L110.2,191L110.8,191L111.6,190.5L113.3,190.3L108,190L106.9,189.3L106.8,188.8L105.7,188.6L105.9,187.3L107.9,186.2L109,185.9L110.2,185.9L111.3,185.7L111.9,185.1L111.6,184.7L108.7,183.8L107.4,183.1L107.7,182.6L108.2,182.1L110,181.6L110.8,181.7L111.5,182.1L112,182.6L112.4,183.2L114,183.6L113.6,182.7L114.1,181.3L113.8,180.7L114.6,180.3L115.5,180.2L117.2,179.4L117.8,179.4L120.3,180.1L123.1,180.4L126.1,180.5L125,179.5L124.6,178.5L123,179.5L122.1,179.8L119.9,179.2L119.3,178.8L118.6,178L118.2,178.1L117.8,178.3L116.2,178.4L114.7,178L116.9,177.4L119.8,176.2L120.5,175.7L121.7,174.8L121.7,174.2L121.4,173.7L123.8,171.9L124.5,171.7L125.5,172L126.4,171.9L126.7,172L127,172L128,171.5L127.2,170.7L126.3,170.1L123.1,169.1L122.7,168.9L122.4,168.5L122.3,168.1L122.4,167.2L122.3,167L121.6,166.7L120.8,166.7L120.3,166.4L120,165.9L121.1,165.4L120.2,164.8L119.2,164.6L118.5,164L118.7,163.5L119.3,163.1L119,162.4L119.1,161.7L119.8,161.6L120.3,162L121.6,162L123.1,162.3L122.1,161.4L121.7,160.8L122,160.2L122.3,159.7L124.1,159.4L125.7,159.7L125.8,159.1L126.2,158.5L124.7,157.7L123,157.5L123.7,156.4L124.5,155.5L124.8,154.8L125.1,154.1L124.2,154.1L124.5,153L124.5,152.2L123.3,152.2L123.7,151.3L124.3,150.7L125,150.7L125.5,151L126.4,151.4L127.6,151.3L129.1,151.8L131.3,152.8L132.2,154.8L132.7,154.7L133.7,154.1L134,154.1L136.2,155.4L137.5,156.5L137.9,156.4L138.1,155.4L137.8,154.5L138.8,153.8L139.8,153.5L140.4,153.4L141.8,153.5L142.4,153.3L143.2,152.3L144.1,151.5L141,150.9L138.7,148.7L139.4,148.1L140.2,147.8L141.3,147.8L141.6,147.5L142.2,147.3L143.4,146.7L143.6,145.4L144.1,144.6L144.9,144.2L145.4,143.5L145.9,143L147.2,143.2L148.7,143.1L149,143.3L150.5,143.7L150.9,144.1L151.1,143.1L152,143.3L152.3,143.6L152.2,144.3L152.4,144.9L152.2,145.8L151.7,146.3L151.1,146.6L151.3,147.2L150.4,147.8L151.2,147.7L152.5,147.2L152.7,146.5L152.9,145.6L152.9,144.7L153.3,143.9L154.1,143.5L155.6,143.8L155.3,142.6L155.9,142.7L156.4,143.1L156.9,144.2L157.5,145.1L158.3,145.9L157,146.5L155.8,146.8L155.1,147.3ZM0,513.3L5.9,509.2L7.4,507L9.1,503.2L9.6,501.9L16.8,498.2L21.3,495.1L22.7,494.4L26.1,493.4L37.3,492.5L43.7,491.3L47.6,490.2L50.3,488.1L58.6,479.4L67.9,466.4L68.8,464.8L71.2,465L72.9,465.4L74.4,465.2L76.3,464.6L77.7,465.5L76.8,466.1L76.3,467.9L76.8,470.3L78.1,473.3L80.9,477.4L83.3,479.5L87.1,481.4L92.1,481.4L94.6,482.1L96.1,481.9L97.2,483.2L99.8,484.2L102.4,484.4L104.6,483.7L106.2,482.5L106.2,483.3L106.1,484.1L106.3,484.7L106.6,486.8L106.9,487.6L108.3,487.9L109.5,488.6L112.4,489.2L115.1,490.2L117.7,491.2L119.2,491.5L122.7,490.8L125.7,489.5L127.9,489L130.1,487.3L132,486.3L134.6,485.4L141.8,483.8L142.9,484L144.9,485.3L146.8,485.5L148.3,484.7L150.3,482.3L152.7,481.2L155.8,480.2L159.8,479.4L162.5,478.5L166.5,478.1L176.2,479.3L181.3,479.7L184.6,480.5L188.4,478.8L190.2,478.4L197.5,479.6L201.3,478.6L214.4,480.9L215.9,481.8L217.3,482.9L219.7,485.6L220.9,486.3L222.8,486.1L227.1,484.7L231.8,484.3L234.4,483.5L235.7,481.8L238,481.5L239,483L243.5,485.1L246.5,485.1L247.8,484.9L247.6,482.7L250.6,483.7L252.9,485L255.1,487.3L256.7,488L259.7,487.4L265.8,487.7L269.2,487.1L272.7,484.8L273.9,484.3L281.5,482.7L282.4,483L283.4,483.4L283,484.3L282.5,485L283,486.3L284,485.6L283.8,485.1L283.8,484.4L285.3,484.5L286.7,484.7L288.1,485.6L287.7,488.5L289.4,491.5L288.8,492.9L290.3,493.9L291.8,493L292.7,491.6L295.4,491L298.1,489.1L299.4,489L299.6,490.8L300.2,492.4L299.2,492.8L297.8,494.4L295.2,498.4L293,499.4L291.2,500.9L290.6,501.9L290.4,503.3L290.6,505.7L291.5,508.2L292.8,509.8L294,510.4L296.8,513L296.7,514.4L297,516L297,518L297.9,519.7L295.4,523L294.2,525L0,525ZM638.5,525L639.5,519.4L640.4,516.6L640.2,512.9L641.7,509.3L643.2,508L643.7,506.9L643.5,505.6L641.6,502.1L641.2,500.6L640.8,498.7L641,495.9L640.4,494.7L640.2,493.9L639.8,492.8L637.4,490.7L637.5,485.9L638,484.6L638.6,483.1L637.1,480.6L635.6,478.4L636.2,476.5L637.8,474.2L639.4,471.4L639.1,470L638.8,469L638,468.4L636.7,467.7L635,469.2L633.9,470.7L633,471.1L632.2,472L631.9,473.3L631,474.5L629.1,475.3L626.1,474.9L622.7,474.1L620.7,473.3L619.2,473.3L617.9,474.1L614.5,478L611.6,483.1L610.8,484L607.7,486.6L605.5,487.7L604.4,487.8L599.9,489.5L597.6,490.1L596,491.4L592.3,491L589.9,490L588.5,488.9L585.9,486.2L584.2,485.1L580.8,484.4L574.5,482.3L573,482.2L569,482.4L564.9,482.8L564.2,484.1L564.6,488.6L564,490L564,492.4L563.7,493.1L562.9,493.7L561.6,493.1L560.6,493L558.8,494.2L555,496.2L553.6,496.6L548.8,495.6L547,494.7L545.7,493.7L545.1,491.7L544.2,490.6L544,489.8L543.7,488.9L542.7,488.7L541.8,489.5L540.7,489.7L539.3,489.4L536,488.1L533.5,488.3L532.3,490.6L531.2,491.4L530,491.8L529.9,491.2L530.7,489.7L526.9,490.5L525,491.7L523.5,491.8L522.2,491.4L522.3,490.8L523.5,490.5L524.5,489.9L528.5,489L529.5,488.5L530.3,486.9L532.1,485.4L532.3,484.8L530.8,485L524.6,486.2L520.2,486.5L519.8,487.1L519.1,487.3L518.8,485.6L519.4,484.8L520.3,484.7L522.5,483.8L522.1,482.4L520.4,481.6L520,481.1L518.9,481.1L517.8,480.5L517.5,478.8L516.5,477L515.3,476.2L515.4,475.7L517.3,474.9L517.4,472.2L517,470.6L516,470.6L513,469.7L512.1,469.9L511,468.6L509.3,467.8L508.5,468.2L508,468.7L507.2,468.6L505.9,467.9L504.6,467.5L503.9,467L504.5,465.4L505.5,465.3L505.5,464.1L504.6,462.1L504.6,461.1L505.3,460.7L506.3,460.8L507.4,461.9L507.8,463.1L507.8,464.2L508.5,465.3L508.9,465.5L509.1,464.3L509.5,464L510.1,464.5L511.4,464.6L514.4,463.5L514.9,462.8L512.7,463.2L511.8,462.7L510.7,461.5L510.1,460.4L509.9,459.9L509.5,459.1L509.8,458.6L511.3,457.8L512.4,455.7L511.8,455.3L511.1,455.1L510.4,455.4L509.7,454.8L509.5,453.9L510,453.1L510,452.1L507.9,449.9L507.4,449.5L507.7,448.6L508.9,447.1L510,445.3L509.8,444.8L508.8,444.7L504.4,445.9L502.8,446.7L499.7,447.3L499.4,446.4L499.4,445.6L500,444.1L499.5,440.5L499.7,438.5L501.4,437.7L503.2,434.6L506.2,430.8L509.7,430.5L511,429.3L513.1,429L513.6,429.7L513.9,430.3L515.8,431L519,430.5L519.8,430L520.5,429.4L518.8,427.9L519.2,427.4L520.5,427.1L522,427.4L522.2,427.7L521.8,428.3L521.5,429.3L522,429.4L526,428.3L530.5,428.1L531.8,427.7L535.3,427.2L535.8,426.6L534.7,426L533.6,425.9L532.9,425.6L532.2,425.2L534.1,423.3L535.3,422.8L540.9,421L545.1,419.8L545.1,419.4L544.5,419.5L538.9,419.6L537.5,419.1L535.4,417.9L535,417.5L534.4,416.8L534.5,415.2L534.6,413.9L535.2,413.1L537.4,412.7L545.1,412.8L550.3,411.1L556.5,412.1L562,410.7L563,409.7L564,406.8L571,400.8L573.3,398L576.1,396.1L580.8,393.8L584.6,391L585.8,390.6L595.9,389.4L602.8,388L605.5,385.5L607.5,385.7L607.4,386.4L607.2,387L607.6,388.1L609,389.4L610.3,390.3L613.8,391.1L618,388.7L618.7,388.7L619.7,388.9L622.2,392.7L623.8,393.9L625.6,394.6L626.9,394.4L627.6,393.2L628.2,392.5L629.8,392L632.8,392.7L634.1,394L638.8,394L643.1,393.5L645.1,394.3L651.3,394L653.4,393.2L656.7,390.9L663.3,387.5L668.5,388.1L669.8,388L670.9,387.5L672.6,387.6L674.2,386.8L678.6,382.9L679.9,381L681.5,380.1L682.7,378.9L685.9,375L686.7,373.1L688,369.3L688.2,367.2L687.9,366.1L687.5,364.7L685.5,362.2L683.2,358.5L680.9,354.5L679.7,353.5L675.9,353.1L674.6,351.7L671.3,350.4L667.4,350.6L666.5,350.4L662.6,348.6L659.6,347.6L658.1,347.1L652.8,344.2L649.9,342L641,337.7L640,337.4L636,337.5L634.2,337.2L629.3,333.7L627.7,334.7L626.1,335L625.2,334.8L624,334.4L623.1,333.7L621.8,332L620.7,331.1L617.3,330.3L613.7,330.2L613.3,329.9L613,329.4L615.7,327.5L616.4,326.7L614.7,326.2L614,326.2L613.5,326L614.2,325.1L614.9,324.7L616.4,325L618.2,326L619.6,326.2L620,325.4L624.1,323.1L624.1,322.2L623.9,321.2L623.4,321.4L623.1,321.2L622.9,320.1L623.2,318.5L624.5,315.6L624.7,312L625.4,311L626.2,311.3L626.3,312.1L626.6,312.6L626.9,311.3L627.1,309.7L628.5,309.3L629.6,309.3L630.6,308.8L627.9,306.8L624.6,305.1L623.5,305.6L622.7,305.4L621,303.6L620.1,302.1L621.2,301.8L622.4,301.8L624.2,300L625,299.6L626.3,299.6L628.1,299.3L627.7,298.3L626.8,297.1L628.6,295.5L630.4,294.4L633.4,291.5L634.9,290.7L635,290.2L634.9,289.6L633.9,288.2L633.1,287.2L631.2,287.7L630.6,289.6L627.9,291L626.5,291.2L627.3,289.9L628.2,289.2L628.4,288.7L626.4,289.7L625.7,291L623.1,293.2L622.7,293.5L618.8,294.3L615.7,295.5L614.2,298.7L612.8,299L611.1,300.2L610,301.4L608.9,303.6L607.5,303.1L606.1,303.5L604.8,304.4L603.4,306L602.5,306.5L600.5,306.6L598.4,307.8L594.5,313L593.6,316.3L593.1,317L592.4,317.9L591.7,318.5L591.2,318.6L593,315.9L593.5,315L593.5,314.4L593.4,313.4L592.4,312.4L591.1,315.8L590.2,316.4L589,317.6L589.3,319.5L589.8,320.9L590.8,322.6L592.8,325.2L596.4,328.8L598,330.1L599.2,330.5L600.4,330.3L602.3,328.4L603.2,328L605.4,328L605.9,326.9L606.9,326.2L608.2,325.8L609.9,325.8L611.7,326L611.4,327.7L611,329.1L611,330.4L610.9,332L609.2,333.1L607.2,333.5L605.1,334.5L604.2,334.1L603.6,333.7L602.5,333.4L601.2,333.4L600.2,334L599.3,336.3L597.2,338.2L596.8,339.9L594.3,340.1L592.4,340.9L589.8,342.9L588.3,346.5L586.2,348.9L584.4,349.9L582.6,350.1L581.3,349.8L578.4,348.3L578.5,347.5L578.7,347.1L579,346L579.2,342L578.8,340.8L577.9,339L575.7,337.9L574.2,338.4L573.3,338.3L569.6,336.3L567.9,336.5L566.1,337.4L565.4,337.1L564.7,336.3L567.8,332.4L571,329.1L572.5,328.5L574.4,326.9L576.3,324.6L575.7,323.2L575,322.3L574,322.8L573.2,323.3L571.1,322.6L570.2,321.9L567.4,323.3L565.8,323.6L562.3,325.1L560.4,324.6L556.6,323.1L555.3,322.9L554.2,323.2L553.5,322.6L554.2,322.1L555,321.9L555.8,321.5L556,321L555.8,320.3L554,320.1L552.3,320.3L551.2,319.8L550.3,319.2L552.1,318.9L554,319.1L557,318.7L559.7,318.8L560.2,318L561.5,316.4L561.7,316L559.4,317.3L556.7,317.3L555.6,316.7L554.6,315.7L554,314.6L554,313.3L553.4,311.3L552.2,309.5L551.7,308.6L550.6,307.8L551.9,309.8L552.5,311.1L553.2,312.3L553.7,315.7L553.6,316.9L552.6,317.5L551.2,317.5L549.7,317.4L549.7,315.5L549.1,316.2L548.3,318.3L547.4,318.7L545.3,318.9L541.6,320.8L541.5,322.1L541.3,324L540.8,325.2L540.8,325.8L539.6,328.8L539.4,329.1L536.8,333.3L536.4,333.7L534.5,334.9L533.4,335.8L532.5,336.3L530.9,336.2L530.3,336.9L530.1,337.6L530.3,338.9L531.2,339.8L532.4,343L532.4,344.5L532.3,345.6L532.3,346.3L532.2,349.3L532,350.4L531.7,351.7L525.8,354L526.1,353.3L525.8,352.1L525.4,351.2L525.8,350.3L524.5,350.2L523.9,350.7L523.6,351.6L524.2,353.4L523.7,354.5L523.5,355.1L523.7,356.4L523.4,357.1L523.4,357.7L524.3,357.4L524.1,358.6L522.5,361.1L522.1,362.5L522.9,367.7L522.5,370.9L522.6,371.8L522.8,375.9L521.9,378L520.1,377.6L517.8,378.4L516.9,380.7L516.3,381.4L515.8,382.3L515.7,385.1L516.2,389.6L515.4,390.3L514.6,390.6L511.8,395L513.8,395.9L514.8,396.6L516.5,398.8L518.8,401.3L519.4,402.5L519.3,404.5L520.3,406.5L522.5,409.1L524.5,410.4L532.6,413L534,413.1L533.9,414.6L533.6,416L533.3,417L531.1,417.9L524.7,417.1L523.2,417.1L522.1,417.6L520.2,419.1L517.9,419L514.9,420L514.2,422.4L512.3,425.2L508.9,427.7L506.5,429.1L503,433.5L501.4,436L500.7,436.5L499.9,437L500,435.8L500.4,434.8L500.2,434L500.1,432.9L501.3,431.5L502.4,430.5L505.7,428.4L506.5,426.9L503.8,427.3L501,427.9L499.3,427.9L497.7,428.1L497.1,427L496.7,426.3L496.3,425.6L494.2,424.6L489.5,424.3L487.3,423.6L486.3,423.8L484.4,423L483.1,423.5L480.6,425.6L479.1,425.5L477.5,424.6L476.5,424.5L475.3,425.1L473.5,427.4L471.7,428.6L469.9,428.4L467.6,428.5L467.4,429.8L467.9,430.5L469.3,431.8L468.7,433L469.3,434L470.1,434.1L471.4,434L473.8,435.2L475,436.5L475.7,438.1L474.3,437L473.2,436L471.9,435.7L470,434.9L468.8,434.9L467.6,435.6L467.5,436.3L469,437.6L470.2,438.4L470.9,439L471.5,440.5L471.3,441L470.8,441.5L469.3,440.7L466.9,437.4L463.8,437L463.3,437.7L464,439.5L464.5,440.1L467.3,441.9L467.1,442.3L466.8,442.5L463.7,441.6L462.7,440L462.4,437.9L459.5,436.6L456.8,435.2L456.1,433.7L456.7,433.1L457,431.9L455.5,432.2L454.7,433L453.3,433.8L453.3,434.9L453.6,435.9L453.2,437.5L452.9,440.1L453.2,441.5L456.6,445.3L457.9,448.1L458.7,449.1L460.4,450.3L462.2,452.4L463,453.5L463.6,455.4L462.3,456.7L461.5,456.8L461,456.3L461.5,454.9L461.4,454.1L459.1,453L458.2,453.5L457.2,454.4L457.9,455.8L458.6,456.8L459.1,458.1L460.4,457.9L458.7,459.5L457.1,460.4L455.4,460.6L454.3,460.8L454,461.2L454.9,461.4L455.6,461.4L456.8,462.2L460.1,462.9L461.7,464.1L463.2,464.1L464.9,466.2L467.6,466.7L469.2,468.9L471.3,469.2L473.1,469.9L473.7,470.6L474,472.1L474.4,475.2L474.9,477.5L475,478.2L474.9,479.3L474.5,479.9L473.9,479.9L472.5,478.3L470.4,476.7L468.3,474.7L467.7,474.4L467.2,474.4L466.1,475.2L463.1,475.9L461.8,476.8L461.3,477L461.1,477.4L461.8,477.8L462.7,478.7L462.8,480L463.5,481.6L464.4,482L465.6,481.9L466.2,482.1L466.5,482.7L467.2,483.4L467.7,484L467.6,484.4L464.5,485.6L463.9,486.2L463.3,486.5L462.5,486L462.4,484.7L461.2,484.1L460.2,483.6L459,483.4L457.9,482.6L457.3,483.3L457.9,485.8L459.2,487.5L461.4,491.9L462.4,494.6L462.7,495.9L462.4,498.1L463.4,499.7L464.2,501.3L463.5,501.3L462.8,500.8L461.7,500.1L459.5,497.6L458.7,496L457.8,495.9L456.4,496.2L454.9,499.9L455.1,501.9L454.1,501.5L453.4,500.9L453.4,498.6L453.3,497.7L451.2,494.8L450.2,494.5L449.8,493.5L449,492.4L448.1,492.7L447.3,493.2L447.2,494.8L447.2,496.3L446.7,497.4L444.5,495.4L442.2,491.9L442.1,489.9L443.5,488L443.3,486.7L441.7,484.2L439.6,482.6L438.4,482.1L437.8,480.4L436.6,479.6L435.7,479.2L435.5,478.5L435.8,478L437.9,476.1L439,473.3L439.7,473.1L441,473.7L442.5,473.5L443.6,471.7L444.6,470.8L446.3,470.8L450.2,472.8L454.5,473.9L456.6,474.9L457.9,475.9L458.5,476.1L459.5,476.2L459.4,475.4L459.1,474.7L459.9,474.2L462.1,474.1L462.5,473.6L462.8,473L462.3,472.3L461.6,472L460.8,472L460.2,471.8L459.4,472.1L458.1,471.6L457.4,471.2L457,470.7L454.7,469.9L452.4,468.5L452,469.4L451.1,469.9L449.9,470.1L446.4,469.3L444.2,470.2L443.1,470.4L442.2,470.5L441.1,470.9L439.9,471.1L438.7,469.7L438.2,468.6L437.9,468.4L437.9,469.5L437.6,470.3L436,470.9L435,470.2L434.2,468.3L433.3,465.8L431.7,463.8L430.4,463.3L430.2,462.2L430.3,461.3L431.8,461L434.2,461.9L434.7,461.7L435.2,461.2L435.1,460.2L434.7,459.4L434.1,459.4L433.6,459.5L432.1,459.4L430.3,459.9L429.4,459.5L429.1,459L427.5,457.7L426,455.9L423.8,454.8L422.3,451.2L421,449.6L419.7,448.4L419.6,446.9L419.2,445.7L417.7,442.9L412.8,440.2L411.7,438.9L411.2,437.9L410.7,436.9L411.1,436.8L411.6,437.1L412.2,437.4L412.5,436.9L412.2,435.8L410.9,433.3L410.8,432.6L411.4,430.4L412.3,428L412.2,425.1L412.5,422.9L412.1,421.5L411.9,419.7L412.6,417.4L413.2,416.8L413.5,416L413.5,413.6L412.1,412.4L410.5,412.2L408.5,410.9L407.7,409.1L404.8,405.9L401.5,403.8L401.3,403.4L401.5,403L401.7,402.7L401,402.7L400.5,402.9L400.1,402.8L397.8,401.3L395.6,399.5L391.4,396.7L388.4,396.1L384.4,393.8L381.8,393L382.8,392.8L383.9,392.8L390.2,395.8L389.5,395L388.4,394.3L387.9,394L385.3,391.4L382.9,389.7L380.1,386.6L376.4,385.3L373.9,383.9L372.4,384.1L370.6,384.5L369.6,384.5L368.9,384.2L368.4,383.4L368.5,382.7L368.4,381.9L366.9,380.5L364.9,379.2L363.1,377.5L359.4,372.9L358.7,371.5L359.5,371.2L360,371.2L360.7,371L361.7,371L362.9,371.3L361.9,370.4L360.6,369.4L357.2,365.5L356.3,363.8L356.2,361.8L356.6,359.3L356,357.4L353.5,354.9L352.5,353.6L350.7,352.8L349.8,352.8L349.2,353.7L348.7,355.8L346.9,358.4L346.2,359.6L345.2,361L344.4,361.1L344,360.9L342.7,358.3L341.4,356.2L341.3,355.3L341.2,354.1L340.4,349.8L341.2,349.3L341.9,349L343,348.2L343.7,347.6L342,345.1L341.2,345L340.1,346L337.1,344.7L336.5,345.1L336,345.9L334.9,346.9L333.3,347.2L331.6,348.2L329.8,348.9L328.4,349.4L327.6,349.2L328.9,348L328.4,348L326.7,348.7L325.7,349.5L325.3,350.7L324.9,352.9L325.5,353.5L326.6,356.4L328.1,357.7L327.7,358.9L327.3,359.8L326.2,360.5L325.5,359.8L325,359.8L324.5,361.6L324.9,366.6L325.7,370.2L326.7,371.7L329,374.3L331.6,375.7L336,380L338.6,381.4L339.2,382.1L340.6,385.2L341.8,388.9L343,394.5L343.9,397.3L345.9,400.5L350.2,405.1L354.2,408.5L357.9,410.6L360.9,411.1L367.9,410.9L369.2,411.1L370.5,411.7L370.7,413.1L370.2,414L368.7,414.9L367.2,416.2L366.9,418.1L368.3,419.4L375.1,423L382.1,425.9L384.3,427.4L386.8,429.7L393,432.9L394,434.4L397.9,437.6L399.5,440.2L399.9,442.1L399.1,444.1L398.7,445.5L398.1,446.9L396.4,446.4L394.6,444.9L391.8,439.2L386.8,438.6L385.8,438.1L384,437.1L383.9,436.5L383.4,435.7L383,435.4L381.1,435.2L379.8,436.1L378.2,438.3L376.3,441.4L374.4,446.1L374.3,448L375.3,449.8L378.2,450.9L380.5,452.6L381.9,454.3L382,458.4L382.7,460.7L381.7,462L379.7,461.7L377.2,462.5L375.3,463.9L374.5,465.3L374.6,469.1L374.2,470.5L370.7,473.1L368.8,475.8L368.3,476.9L367.6,478.2L363.1,478.1L362.1,476.5L362.1,474.1L362.9,472.7L364.6,472L365.7,469L365.4,466.8L366.1,465.9L366.7,465.2L368,464.9L369.7,464.5L369.9,461.5L368.6,460L368.2,458.1L367.6,454.4L365.5,449.8L364.5,445.7L363.6,443.6L362.2,442.5L359.7,442.4L358.5,442.1L354.1,439.1L353.8,438.6L353.9,437.9L354.6,436.8L354.2,435.2L353.7,433.7L352.9,432.5L352,431.8L350,432.1L349.3,432.4L348,432.2L347,432.7L346.5,432.7L348.1,430.6L347.7,430.1L346.2,429.1L344.2,428.8L343.6,428.7L343.2,429.3L342.9,428.9L342.9,428L340.7,423.4L339.2,421.6L338.4,421.2L337,421.5L334.5,420.6L333.1,420.3L332.3,420.5L331,420.9L330.4,420.5L330.3,419.9L328.2,418L325.5,416.7L320.5,410.6L319,408.3L315.8,405.7L313.9,402L312.3,400.6L309.9,399.4L309.3,399.5L308.5,399.8L307.9,399.8L307.5,399.3L308,398.9L308.5,398.7L308.4,397.4L305.9,393.7L304.3,392.4L303.9,391.7L303.6,390.7L303.3,390.1L302.6,389.7L301.9,389.7L301,389.4L301.2,387.7L301.5,386.5L301.4,385.4L300.8,382.5L299.5,379.9L299.1,374.1L298.5,372.5L297,371.1L293.3,369.3L288.4,365L287.3,364.9L284.2,363L282.3,362.6L279.6,363.5L276,366.6L273,370L272,370.6L268.6,371.4L265.6,371.6L262.7,372.4L261.6,372.8L257.2,376L255.3,376.8L254.8,377.4L254.3,378.6L253.1,379.5L252.1,379.8L249.7,380L247.2,380.7L246.3,380.1L243.6,379.7L242.1,378.1L239,376.7L238.3,374.6L236.8,374.2L235.9,374.1L235.3,373.7L235.3,373L235.4,372.4L234.3,372.5L233.5,372.4L233,372.6L232.6,372.8L232.2,372.5L232,372.6L231.9,372.9L231,372.9L230,372.5L227.5,371L227.2,370.8L225.4,370L224.7,369.5L224.3,368.4L223.9,368L223.6,367.8L221.9,367.9L221.1,368.6L220.1,369.4L212.9,372.6L211.4,374.2L209.5,376.7L209.2,378L209,382.2L209.9,384.6L210,385.2L210.1,386.3L210.7,386.8L210.7,387.8L209.6,388L208.9,388L208.4,389.5L208.6,390L209.2,390.5L209.3,391L209,393.4L207.5,394.5L205.4,395.7L195.9,399L193.3,401L192.5,401.3L185.8,401.5L180.9,402.1L178.7,402.2L175.4,404.5L173.9,405.3L174.8,405.9L175.7,407.5L175.2,408L173.3,408.5L172.5,408.6L172.1,408.4L171.7,408.4L167.7,412.6L164.4,415.6L162.6,416.7L160.6,418.6L156.2,423.8L155.7,425.5L156.1,431.7L156.6,433.5L157.6,435.1L159.8,436.7L160.2,437.9L159.1,438.8L156.3,440L151.6,441.5L149.3,443L148.5,444.8L147.1,445.4L146,447.9L144.9,449.4L144.6,450L143.5,451.1L143.2,452L144.2,453.7L143.4,454.1L142.7,454.2L141.2,454L136.1,452.9L131.4,454.7L128.7,456.7L125.8,460.9L122.9,463.1L121.8,463.4L120.5,461.7L118.6,461L116.6,460.9L115.5,461.6L113.8,461.7L112.4,460.9L109.2,459.7L107.8,459.4L105.3,459.5L103.5,458.5L100.3,457.3L93.2,455.8L92.2,455.9L91,456.8L88.3,458.1L84.9,457.1L81.4,457.5L80.5,458.1L78.5,459.9L77.7,461.4L77.4,461.4L77.2,460.9L76.7,460.8L76.1,462L74.8,462.2L73.8,462.1L71.6,460.3L70.1,458.2L69.1,457.8L68.1,454.9L67.7,453.1L67.7,451.3L68,450.7L68,450.1L66.7,449L66.7,447.4L68.4,445.8L69.5,445.3L70.1,445.2L68.8,444.9L67.4,445.8L66.8,443.4L62.9,437.8L63.4,437.1L63.5,436.5L62.4,437.3L61.7,437.4L59.2,436.4L56.1,435.8L55,435.6L49.8,436.8L48.5,436.3L46.3,434.3L42.1,432.3L40.7,431.5L38.7,431.6L37.3,431.1L35.9,431.6L35.2,431.1L36.8,429.2L39.6,425.5L40.4,422.9L41.4,420.7L41.8,418.3L41.5,416.7L43.6,413.4L44.1,411.5L44,408.8L46.5,410.1L46,408.9L45.4,408L44.6,407.8L43.9,407.6L41.4,407.7L40.2,407.5L39.9,407.2L40.5,405.8L40.6,403.7L41.6,403.5L42.7,403.8L43.9,403.3L44.7,402.6L44.9,400.9L46.2,399.6L48.4,399L47.4,398.8L46.1,399.3L43.5,401.6L42.4,402.8L40.8,402.8L39.4,402.5L38.9,402.1L38.2,401.5L38.5,400.4L38.9,399.5L40,398L41,395.6L42.5,393.7L42.6,393.1L42.7,392.1L43.6,391.6L44.7,391.3L46.5,389.9L49.8,386L53.4,382L53.4,381.4L53.1,380.8L53.7,379.6L56.8,374.4L57.5,373.9L58.6,372.4L59.6,369.8L60.4,368.1L60.7,367.2L60.9,366L60.8,363.6L61.5,358.9L62,357.4L62.8,356.9L61.8,356.4L61.7,355.2L62.1,354.2L63.9,352.9L63,352.8L62.8,352.3L63.5,349.7L65.5,348.6L66.7,347.9L66.4,347.5L65.4,347.2L65.7,346.4L66.3,346.2L67.1,345.5L66.6,344.9L66.4,344.2L66.9,342.7L67.3,342.1L67.4,341.4L65,341.6L64.5,341.2L64.9,340.1L66.6,338.9L66.9,338.4L65.6,337.7L64.9,336.4L64.6,335.5L64.3,334.2L64.7,333.2L66.1,331.3L67.3,331L68.2,330.9L70.5,330L72.7,331.1L74.3,331.4L75.9,331.1L76.8,331.2L78.2,330.9L78.5,330L78.3,329.1L78.9,328.6L80.5,328.3L82.4,327.8L84.2,328.3L86.2,327.9L87.2,329L88.3,329.1L89.3,330.3L90.3,332.4L92.4,333.9L94.5,334L97.7,335L99.3,335.8L102.4,336.4L104,337.1L106.9,337.1L108.7,338.8L112.6,340.6L114.8,342.2L121.2,345.7L123.7,346.5L127.3,346.8L129,346.6L130.2,347.4L132.4,347.3L133.3,347.7L134.3,349L138.3,351.6L139.8,350.8L140.7,350.8L143.6,352.4L146.5,354.7L148.1,355.2L150.6,355.5L152.8,355.1L153.2,355.1L155.3,355.1L157.5,353.5L161,346.4L164.4,337.8L165.6,336.4L166.8,336.2L166.3,334.7L165.6,335.2L165.2,335.8L164.8,336.1L167.5,328.1L168.7,325.2L170.2,322.3L171.5,323.9L172.5,325.5L173,326.8L173,330.7L173.4,331.6L174.2,332.6L174,331.7L173.5,330.9L173.6,325.7L173.3,324.2L172.5,322.8L169.9,319.5L169.6,318.9L169.7,318L170.8,318.3L171.6,319L171.6,318.4L171.5,317.8L171.6,315.7L172.4,311L172.6,310.2L172.7,309.2L171.7,308.8L170.9,308.5L170.1,307.9L166.3,304L165.6,300.8L164.6,298.3L164.5,297.3L164.7,296.4L166,294.7L165.6,293.3L165,292.9L164.6,292.1L165.4,291.3L166,290.7L166.9,290.8L168.1,291.3L169,292.2L169.8,292.6L167.7,290.4L163.4,289.7L162.6,289.3L161.9,288.7L161.9,287.5L162.7,287.1L163.4,286.3L163,285.5L162.3,285L161.1,284.7L159.9,284.6L159.7,284.1L160.7,283.2L160.2,282.7L159.4,282.6L158.2,282.5L157.2,281.9L156.5,280.4L155.8,280.2L155.3,280.2L154.7,279.5L154,279.2L153.5,279.2L153,278.3L149.1,275.7L147.4,274.9L145.5,275L144.6,274.6L144.2,273.4L144.1,271.8L141.8,269.8L142.5,269.2L143.8,269.4L145.4,269.3L146.1,268.8L145.3,267.7L144.5,267.2L144.2,266.8L144.1,266.1L144.7,265.9L145,266.2L145.9,266.6L147.7,266.9L147.3,266L146.7,265.7L146.4,265.4L145.1,264.9L144.3,264.9L143,264.4L142.8,263.5L142.9,262.8L143.8,261.5L146.2,260.8L151.6,260.9L153.7,261.8L155.3,262L157.4,261.7L158.4,261.1L161.1,261.4L163.2,262.9L164.6,266.7L165.4,268L168.5,267L172.4,268.1L173,269.4L173.5,268.6L174.5,267.8L175,268.4L175.1,269.1L179.3,270L180,270L179.1,269L178.6,267L180.2,260.4L179.5,258.3L179,255L178.9,253.1L179,252.5L179.4,251.7L181,252.2L182.1,252.7L184.6,252.7L185.7,253.5L185.2,254.8L185.1,256.6L185.3,257.5L185.7,258.6L187.6,259L189.5,260.1L192.1,260.8L195.6,262.8L197.4,262.6L199.2,261.8L202.4,261.8L202.8,261.4L201,261.2L199.6,260L199.6,259.2L200,258.5L201,257L206.2,255.4L209.6,255.4L213.3,254.8L215.3,253.6L216.9,252L217.4,251.6L217.9,251.4L217.6,250.6L219.6,243.3L220.2,242L221.1,241.1L222.3,240.5L224,239.9L229.8,239.8L230.7,239.5L235.8,237.6L238.8,236.8L240.2,236.6L241,236.5L242.7,236.7L243.9,237.5L245.6,238L247.1,237.6L248,238.4L249.2,238.2L248.4,237.8L247.1,236.8L245.1,237L243.9,236.1L242.9,235.8L242.3,235.1L241.8,234.1L242.4,233.6L242.9,233.5L244.9,233.7L246.3,234.4L248.6,236.9L249.3,237L250,236.9L249.7,236.3L249.1,235.9L248.3,235.2L247.6,234.3L249.5,234.4L249.3,234L249.2,233.2L247.7,230.6L248.2,230L248.9,228.8L249.7,227.8L250.2,227.6L251.2,227L253.3,225L254.8,223.3L256,221.2L258.3,215.3L258.8,214.4L259.6,213.3L260.3,213.7L260.7,214.1L262.6,213.5L266,211.8L267.2,209.9L268.2,209.2L271.9,208L273.8,207.8L276.8,208.1L278.9,208.1L281.4,208.4L282.2,209.6L282.6,210.5L283.5,211.1L284.8,211.6L284.5,210.8L283.6,209.8L284.1,208.1L284.6,206.9L285.8,205.4L286.7,205L290.2,205.3L293.9,205.9L295.1,208.6L294.4,209.8L295.2,210.5L295.7,210.3L296.1,209.3L296.5,208.1L296.9,207.7L298,208.8L298.3,209.5L298,211.5L298.8,208.9L298.8,206.9L299.2,205.1L299.8,204.2L300.4,203.6L303,204.6L306.1,204.6L307.2,205.5L309.3,209.4L310.1,210.1L311.2,210.4L309.8,209.5L307.2,204.7L306.3,204.1L304.9,203.8L304,203.2L303.5,202.5L303.4,201.9L304,197.5L303.5,196.8L302.9,196.5L302.4,196.7L301.5,196.6L301.5,195.6L301.8,194.9L303.6,194.6L304.9,194.1L305.1,192.9L304.5,191.9L303.8,190.1L303,188.3L303.2,185L303.1,184L302.7,182.4L303.7,182.2L303.9,179.3L303.8,177.7L301.4,175.8L299.6,174.1L300.7,169.1L301.1,167.8L300.7,165L301.3,162L302.2,157.3L302.9,157.1L303.4,157.2L305,158.3L305.7,158.5L306.1,159.3L306.7,159.7L307.2,159L307.6,157.6L309.2,156L310.3,155.4L311,155.2L311.6,156L312,156.9L312.3,155.1L313.2,151.8L311.9,151.1L310.8,151.4L309.4,153.4L308.1,156L306.5,156.1L305.2,156.7L304.2,155.7L303.6,154.9L303.7,153.9L304,153.3L305.5,151.3L307.6,149.4L309.3,149.6L310.7,149.1L311.5,149.1L313.8,149.5L315.2,149.2L316.4,148.4L319.2,144.5L320.8,143L323.5,142.6L326.2,140.9L326.9,141L325.6,142.3L325.3,142.9L325.1,143.7L325.7,145.7L325.4,146.9L325.2,149.2L324.3,150.3L323.1,152.7L322.7,153.1L322.3,156L322.3,156.7L321.9,159.4L322.7,160.6L323.6,161.3L326.9,161.6L327.2,162.1L327.5,163L327.1,164.4L326.6,165.4L325.6,166.2L324.2,166.8L323.5,166.7L322.6,165.3L322,165.7L321.4,166.3L320.2,169.7L319.5,172L319.3,172.2L318.8,171.8L318,171.6L316.8,172.1L317.3,172.6L317.8,173.6L317.5,174L316.5,174.3L315.6,175.2L315.1,175.9L314,176.6L313.2,177.6L313.3,179L313.3,180.2L313.5,181.5L313.1,182.5L311.6,183.8L311,185.1L312.1,185.2L312.8,185.6L313.1,186L313.5,186.6L313.1,187.2L313.3,189.3L314.7,189.9L315.2,190.7L315.7,191.8L315.6,193.4L314.6,194.4L313.9,195L316.6,195.1L316.8,195.7L317.1,196.5L318.6,196.1L322,198.6L324.3,197.8L324.9,197.8L325.2,199.5L324.5,201.1L322.4,202.7L322.7,203.8L323.3,204.1L325.2,204.1L328,205.4L328.6,205.2L331.2,202.9L332.2,202.4L335.4,202.3L336,201.3L337.3,200.5L338.2,199.5L340.3,197.6L342.3,198.1L343.4,198.6L344.7,198.9L345.7,201.1L348.5,203.7L351.3,203.6L352.1,205.9L352.4,208.8L353.2,209.7L353.9,210.3L356.1,211L358.4,212.1L359.3,212.7L359.3,212.1L359.1,211.6L359.2,210.8L359.2,209.6L357.2,208.9L355.4,208.6L354.2,208.7L353,208.4L352.8,207.4L353.1,206.4L352.6,205.7L352.2,205.3L352.1,204.7L352.2,204.1L354.3,205.8L355.9,207.3L356.3,207.7L357.6,207.8L361,206.4L366.7,204.6L372.8,202.9L374.3,202.7L375.7,202.3L376.2,201.6L376.8,201.1L377.6,199.9L379.4,197.9L382.7,197.3L383.9,196.4L386.4,195.1L392.1,193.6L394.4,193.3L396.7,193.3L398.8,194.4L401,195.8L401.4,196.7L400.2,196.2L398.5,194.9L397.9,194.8L399.4,198.8L400.2,200.1L401.8,201.2L403.2,201.5L407.4,200.8L408.9,199.9L409.4,199.5L410.9,198L411.8,196.5L412.6,194.5L412.6,193.2L412.8,191.6L414.1,191L416.9,191L418.1,190.2L419.5,188.3L421,186.1L421.5,185.2L422.6,183.2L422.9,181.9L423.1,180.1L423.4,179.5L423.4,180.3L423.4,181.7L422.8,184L421.2,186.9L418.8,190.4L419.6,190.8L420.5,190.9L421.7,191.5L422.7,191.6L424.6,191L424.8,188L424.8,185.3L424.4,184.1L424.7,182.2L423.9,179.5L422.7,176.2L422.5,172.7L422.4,171.9L421.9,168.7L421.8,162.3L422.1,159.2L423.7,157.3L424.5,155.8L424.9,153.9L424.9,152.1L425.2,150.6L427.4,146.3L429.4,145.7L431.9,144.4L434.8,143.3L435.4,144.5L435.8,145.4L439.5,148.6L440.5,149.7L442.2,153.5L445.7,155.3L448.2,154.4L449.3,153.4L451.2,151.4L452,150L452.1,148.7L451.2,143.4L450.4,141.1L450.5,139.6L450.5,139L451.4,135.6L451.4,132.9L451.7,132.5L451.8,132.2L451.6,131.3L450.3,130.9L449.8,131L449.5,132L449.1,132.6L448,133.1L447,132.5L444.8,131.8L444.2,130.6L443.9,129.4L442.7,128.3L442.1,127L442.2,126L443.2,125.3L443.4,124.7L442.2,124.9L441.9,124.8L441.8,124.3L441.1,122.6L441.5,121.9L441.7,121.3L441.2,120.7L441.3,120.1L441.6,119.4L441.3,118L442.5,117.1L443.6,116.4L446.2,115.9L445.8,114.6L446.9,114.5L448.5,112.7L450.2,112.8L452.7,111.5L457.5,111L458.1,110.3L457.9,109.6L457.8,108.9L458.8,109.1L460.3,108.8L466.1,109.5L467.5,109.3L469.6,110.4L470.7,110.7L473.8,110.3L478.6,110.3L479.5,109.2L479.5,108.9L479.8,107.7L479.4,106.2L478.9,104.9L479.1,103.9L479.8,103.7L480.6,104.7L481.7,105.1L482.4,104.3L482.4,102.9L482.9,102.2L483.7,102.6L484.9,102.7L485.9,102.4L486.5,102L486.7,101.6L486.9,100.7L487.3,99.7L487.7,98.9L492.2,99L496.3,99.7L496.4,99.1L496.4,98.2L495.3,97.6L494.6,97.4L493.4,95.9L491.9,94.9L490.7,95L489.1,95.7L486.5,95.8L484,93.8L482.5,93.3L481.2,91.7L480.8,90.7L482,91.4L482,90.5L481.9,89.4L481.2,88.8L480.6,88.4L478.2,90.6L475.1,91.6L474.8,91.7L474.1,92.4L473,92.7L472.5,93.2L470.5,92.2L470.2,92.2L469.2,92.6L468.3,93.6L466.4,94.1L465.5,94.5L464.9,95L464.7,94.1L464.8,92.8L465.1,91.9L465.1,91.4L464.8,91.4L464.3,92.7L464.1,94.2L463.6,95L462.2,95.5L460.7,94.5L460,94.6L460.5,95.3L460.9,96.2L460.9,96.7L460.2,96.7L459.4,97.3L458.7,98.2L458.4,98.2L457.8,97.2L456.9,97.8L456.2,98.6L454.7,98.9L453.8,99.9L452.2,100.7L451.3,100.8L449.3,101.7L448.7,103L448.2,103.4L447.3,103.1L444.6,103.9L442.1,104.9L441,104.9L439.9,104.7L438.8,105.8L437.7,107.3L436.4,107.8L435.9,107.7L436.2,106.9L437.1,106.2L437.6,105.1L437.6,104.3L437.2,103.9L436.6,103.9L435.8,103.1L435,101.3L434.6,101.2L434.4,101.7L434.3,103.2L434.1,103.6L433.8,103.9L433.4,104.3L432.9,104.5L431.4,104.5L431.1,103.9L431.1,103.5L431.3,102.6L431.1,102.4L431.3,101.6L431.6,101.7L432,101.5L432.2,101.1L432.2,100.7L431.6,100.6L431.5,100.3L432,98.9L432,98.6L431.8,98.5L431.5,98.7L429.3,98.4L426.5,96.9L425.8,96.8L425.3,95.4L424.7,95.6L423.8,96.5L423,95.9L422.2,95.5L422,94.8L421.9,93.8L421.8,92.6L421.5,91.3L421.3,89.3L421.4,87.7L421.9,86.6L422.1,85.8L422.2,83.9L422.2,81.8L422,81L422,80.5L422.5,80.5L422.4,80.1L422.1,79.9L421.9,79.4L422.1,79.1L422.6,79.1L422.7,78.9L422.7,78.7L422.2,77.5L422.1,76.8L421.4,75.1L420.7,73.3L419.6,72.1L419.8,70.1L420.2,68.2L420,67.3L419.8,66.2L418.5,65.1L418.2,63.4L417.9,61.6L417.9,60.4L418.1,59.6L418.4,58.7L420.3,55.9L420.4,54.5L421.8,54.4L421,53.2L420.8,52.5L420.8,51.6L422.7,51L423.5,51.4L425.1,50.7L426.6,49.5L426.5,49L426.3,48.4L425.9,47.4L426.1,47.1L426.7,47.3L426.3,46.8L426.4,46.3L427,46.5L427.9,44.9L427.8,43.8L429.5,43.1L431.2,40.6L432.1,39.8L432.9,39.3L434.5,36.8L435.3,36.7L435.6,35.1L436.9,32.8L437.3,32.5L437.9,30.6L439.5,28.3L440.5,25.4L441,24.4L441.1,23.3L441.8,23.2L442.4,22.3L443.7,21.7L445.1,21.7L445.7,22L446.3,21.8L446.1,20.9L445.7,20.4L445.9,19.8L446.6,19.3L446.4,18.4L446.2,17.8L445.5,17.1L445.6,15.4L445.5,13.6L445.5,11.5L444.6,10.4L441.6,8.8L441.1,8.9L440.4,8.8L439.6,7.4L439.8,6.1L439.8,5.6L439.5,5.7L439.2,6.3L438.3,7.1L437.1,6.7L436.6,6.8L434.8,7.4L433.3,6.7L432.7,7.2L431.5,7.3L430.1,7.7L429.7,8.3L429.3,8.6L428,7.8L426.7,6.5L425.9,7.6L425.3,7.9L424.8,6.9L424.3,6.8L424.1,7.1L423.9,8L423.6,8.7L423.6,9.1L423.6,10.9L423.6,11.3L422.4,11.1L422.5,11.6L422.7,11.8L422.9,12.1L422.5,12.5L421.3,12.5L421.2,12.9L421.6,13.5L421.3,14.1L421.1,14.3L419.7,14.8L418.9,14.7L418.7,15.1L418.6,15.5L418.8,16L419.2,16.3L419.3,16.5L419.3,17.1L419,17.3L418.1,16.2L417.9,16.3L418.1,16.9L418.6,17.5L418.9,18.1L419.2,18.8L419.2,19.5L418.3,21.4L417.4,22.6L416.7,23.7L416.4,24.9L416.9,25.5L417.4,26.3L417.9,27.9L418.4,29.3L419.4,30.5L419.3,31.3L419.1,32L417.6,33.4L416,35.5L414.3,40.8L413.7,41.5L412.1,42.4L411.5,43.3L410.2,44.4L408.1,45.3L407.1,46.5L406.7,47.8L406.2,47.9L405.7,47.4L405,47.1L404.9,47.9L405,48.5L403.9,47.6L403.4,48.5L403,49.8L401.5,51.7L399.8,51.4L399.7,51.7L400.1,52L400.2,52.2L399.9,52.4L399.4,52.4L398.7,52.8L398.3,52.7L398,53.6L397.7,54.7L396.7,55.1L396.2,55.2L396,55.8L397.5,55.9L397.4,56.4L397.3,56.9L397.2,57.5L395.5,58.3L395.3,58.9L394.9,59.3L394.2,59.3L394.2,58.9L394.3,58.5L393.2,58.6L392.9,57.6L392.7,57.9L392.8,58.6L393.1,59.3L393.4,60.4L393.1,61.1L392.8,61.5L393,61.8L393.6,62L393.9,62.5L393.2,62.8L392.3,64.1L391.4,64.1L390.8,65L390.2,65L389.7,64.4L389,64L388.7,64.8L388.6,65.4L389.1,66.9L389.9,68.1L390.7,68.6L390.1,69L389.7,69.7L389.2,72.2L388.9,73.1L388.6,74.8L388.7,76.2L388.9,76.9L389.3,77.9L388.2,77.7L387.1,77.2L387.3,78.3L386.6,79.7L386.7,80.8L386.8,81.6L386.6,82.9L386.9,83.3L387.1,84.1L386.8,84.7L386.9,85.2L386.9,86.9L387.1,89.6L387,90.2L387.6,92.5L387.5,93.3L387.4,94.4L388.3,95.4L389.1,95.4L389.9,95.4L390.2,95.6L390.5,96.3L390.8,97.2L391.4,97.1L392.5,96.4L393.2,96.3L393.7,97.6L395,99.3L395.7,100.1L397,100.5L398.3,101.9L398.1,103.6L398.7,104.2L400.3,104.8L400.8,105.7L401.1,106.5L401.5,107.1L402.1,109L401.9,110.2L401.2,110.7L399.7,112L399.1,112.9L398.6,113.5L397.1,114.8L396.5,115L396,115.7L395.5,116L395,115.8L393.3,117L393.4,117.5L394.7,117.7L395.4,117.5L395.9,116.9L396.5,116.7L397,116.8L397.6,116.4L398,116.2L398.4,116.4L398.9,117.5L397.9,118.1L397.2,118.2L396.8,120L396.4,120.8L396.1,121.2L394.5,122L393.4,123L392.1,123.8L391.5,123.6L390.7,124.5L388.8,125.4L387.9,126.7L385.7,127.9L384.6,128.8L381.6,128.8L378.8,128.6L377.8,129L378.7,129.1L379.4,129.6L380.2,129.4L382,129.7L382.9,130L384.1,131.6L383.2,132.1L381.6,132.5L382.2,134.7L382.6,136.2L382,137.1L381.8,141.2L381,141.3L380.5,142.9L380.8,143.8L380.7,145.8L380.9,147.1L381.3,148.2L381.1,149.4L379.6,152.2L379.6,153.5L379.9,154.3L380.1,155.5L379.3,157.9L378.8,159.9L378.3,161.5L377,163.5L376.3,165L374.7,169.6L374,170.6L373.1,171.2L372.1,170.6L371.2,170.2L370.1,170.2L368.4,170.6L365.8,170.2L363.3,170.3L362.6,170.7L362.9,172.4L361.9,172.6L361.1,172.1L360.2,172.6L359.5,173.2L358.1,174.7L357.6,175.6L357.4,177.3L358,178.9L358.6,180.8L356.9,182.9L355.9,182.9L353.4,182.2L348.6,183.3L344.5,181.9L345.1,180.7L345.2,179.9L345.5,178.6L345.7,177.2L345.7,176.3L345.5,175.3L344.6,173.9L342.6,169.5L342.1,167.6L341.7,166.8L342.1,166.8L343.8,167.9L344.3,167.8L344.7,167.5L344.3,166.1L343.9,165.4L343.6,164.4L344.8,164.2L345.5,164.3L346.2,163.3L346,161.6L345.2,161L344.5,160.7L343.4,157.9L342.1,156.4L340,150.8L339.5,147L338.6,147.3L338.3,145.7L338.2,144.1L338.2,143L337,142.2L337,141.5L337.1,137.9L335.8,137.3L335.1,135.3L335.3,131.5L334.4,130.8L333.7,130.9L333.8,130L334,129.1L334,125.7L334.2,122.5L333.9,121.6L333.8,120.4L334.1,119.5L334.4,119L335.3,118.9L336,119.8L336,119.3L335.9,118.7L334,117.8L333.6,117.8L332.9,117.4L332.4,117.2L331.5,116.9L330.9,114.9L330.2,113.3L330.2,112.6L330.5,109.7L330.4,108.4L330.5,106.9L329.8,108L329.9,109.9L329.2,110.6L328.3,110.9L328.3,112L328.6,112.2L328.6,113.3L328.2,114.9L326.1,118.4L325.7,118.8L325.5,119.2L324.7,118.8L323.5,119.7L322.5,119.7L322.2,118.6L321,116.9L320.3,116.9L320.8,117.7L321.3,118.8L320.9,119.4L320.5,119.7L319.9,119.9L317.6,120.9L318.2,121.8L317.5,122.8L316.7,122.8L316.3,123.2L316.1,123.8L313.7,125.3L309.5,129.3L307.4,130.4L306,131.5L304.8,131.3L303.2,132.3L299.4,132.7L297.1,131.9L295.4,132L294.6,131.2L294.6,130.6L294.7,130.3L294.9,130L294.6,129.8L293.9,129.6L293.6,129.9L293.4,130.8L293.1,130.9L291.9,130.3L291.7,129.8L292.2,129L293.2,128.3L293,128.1L293,127.6L292.6,127.5L291.5,127.4L290.6,127.1L288,124.9L287.5,123.8L285.4,121.9L284.6,120.1L284.4,118.2L284.7,116.6L285.5,114.2L286.1,113.6L288,114.9L289.8,116.7L290.2,116.7L291.1,115.6L292.5,114.9L292.2,114.6L290.1,115.3L289.5,114.6L288.6,113.2L288.7,112.6L289.3,112.1L289.6,111.2L289.5,110.4L289.8,109.3L290.9,108.3L292.3,107.4L293.4,106.4L294.5,105.9L294.4,105.6L293.3,105.9L292.2,106.5L290.7,107.5L289.1,108.3L287.9,108.5L287.4,108.7L286.5,108.9L285.4,110.2L284.4,110.7L282.8,110.5L282.6,109.3L283.8,105.6L284.7,103.9L285.4,102.7L286.3,102.6L287.1,101.8L287.5,101.8L287.8,102.4L289.4,103.1L290.4,102L291.5,102L293.6,101.1L293.6,100.9L292.3,100.9L291.5,100.8L290.3,100.9L289.8,100.6L289.7,99.6L290.3,98.9L292.4,97.2L293.2,96.5L293.7,95.7L293.7,95.2L294.2,94.1L296.3,92.4L297.8,91.7L298.1,92.6L297.3,94.9L297.2,95.9L298.9,92.6L299.5,91.8L300.2,91.3L301.6,91.1L302.1,90.6L300.5,90.5L296.5,91.3L294.6,92.2L294,93.1L292.7,94.3L292,95.1L291.5,96.4L290.8,97L289.8,97.2L288.4,98.6L287.6,99.9L286.2,100.8L285.3,101.5L285,101.8L284.4,102.5L284.1,102.5L283.9,102L284,100.9L284.4,99.2L285.3,98.1L285.8,97L285.6,95.8L286,95.2L286.5,95.3L287.4,95.7L288.3,95.9L290.1,95.3L290,94.7L289.3,94.5L288,94.4L287,93.3L286.5,91.5L286.6,89.1L287,88.5L290.5,86.7L291.5,85.8L291.1,85.6L289.7,86.7L287.8,87.2L287,85.9L286.7,84.7L286.9,82.1L287.2,80.8L287.5,79.1L288.3,78.7L289,79.1L289.7,79.4L291.5,79.5L295.6,79.2L297.9,80.2L299,80.3L300.7,79.7L302,79.8L302.9,80.6L303.4,81.5L303.3,82.5L303.6,83.3L304,83.1L303.9,82.3L304,81L308.3,80.2L308.9,79.7L307.3,79.3L307.1,77.9L308.2,76L308.2,75.8L307.1,76.7L306.5,78.1L306.5,79.3L306.2,79.8L305.3,79.9L303.4,79.7L302.3,79L301.3,78.6L301,78.2L301.2,77.3L301,77.1L300.4,77.8L299.8,79.2L298.8,79.4L296.5,78.5L292.9,78.2L291.2,78.7L290.2,78.4L288.7,76.8L288.2,75.6L288.4,73.5L288.7,72.5L290.1,72.4L290.8,72.6L291.5,72.2L291,71.7L290.4,71L290.1,69.6L289.3,69L289,67.9L289.2,66.2L289.6,65.1L290.1,64.8L291.1,65.2L293.9,65.5L296.2,67.2L297.9,68.1L301.5,68.4L303.7,67.7L303.4,67.3L301,67.5L299,67.2L295.5,65.4L294.1,64.7L292.4,64.6L291.7,64.1L291.4,62.9L292.2,60.7L293,60.4L293.3,61L293.8,61.2L294.5,60.3L295.1,59.9L295.7,58.8L297.3,57.9L298,57.9L298.9,57.6L299.5,57.8L299.7,58.4L300.1,58.9L301.1,59L304.1,58.6L304.5,58.3L305.1,57.7L303.3,57.7L301.7,58L300.7,58L300.6,57.3L301.1,56.8L301.8,56.3L302.3,55.2L302.9,54.9L303.6,55L305,55L306,54.9L307.7,55.4L310.1,56.2L311.6,57.4L312.2,57.4L312.8,57.2L313.2,56.9L312,56.3L312,55.7L312.2,55.3L314.4,54.8L316.7,54.9L316.4,54.2L311.3,54.5L310.2,53.6L309.2,53.5L308.5,53.7L306.5,53.9L306.2,53.5L306.8,52.4L308.2,50.7L308.4,50.3L309,49.9L312.1,49.3L313.7,48.2L314.3,48.2L314.9,48.3L315.9,48.3L317.7,49L318.2,50.7L318.9,51.3L321,53.6L321,53L319.3,50L318.7,49.2L318.3,47.8L318.7,46.6L319.4,45.9L321.8,45.8L322.3,45.3L322.5,44.5L322.2,43.9L321.4,43.8L320.7,43.4L320.6,42.4L321,41.9L322.5,41L323.3,40.7L324.6,40.5L326.7,41.6L326.8,42.1L326,43.1L326,43.7L326.5,43.9L328,42.2L329.6,42.1L330.2,41.8L331,41.6L331.8,43.4L332.1,44L332.4,44.2L332.6,45.7L332.9,45.8L333.5,45.1L334.3,44.9L335.5,44.8L337.3,45.3L338.2,45.1L338.6,45.2L338.4,43.9L338.2,43.5L338.7,42.5L339.1,42.1L340.5,41.4L341.8,41.2L342.7,40.5L343.8,39.9L343.7,39.4L343.5,38.7L342.8,38.6L342.6,38.2L343.5,37.5L344.8,36.7L344.7,36.3L343.8,35.8L343.1,36L342,36.7L340.6,37.7L341,38L341.5,39L340.5,40.2L335.7,43L333.4,43.8L332.4,43.5L332.3,42.6L332,41.9L331.7,40.4L330.8,40.3L330.3,40.6L330.2,40.1L330.7,38.7L331.6,37.6L332.8,36.9L333.5,35.9L334.3,34.2L336.1,32.8L339,29.1L341.1,28L342,26.7L343.2,26.2L344.3,25.2L345.1,25.2L346.6,24.3L347.5,23.2L347,23.1L345.7,23.8L344.9,24L345.1,22.8L345.6,21.5L346.7,20.4L351.8,17.5L352.3,18.1L352.7,19.1L354.2,19L356,17.2L357.4,15.2L356.7,15.5L355.9,16.3L354.4,17.4L353.7,17.5L353.3,17.4L353.2,16.5L352.7,16.3L352.2,16.4L351.8,15.8L351.9,14.4L352.6,12.4L353.2,11L353.8,10L356.1,7.3L356.6,5.7L357.6,4.9L358.7,5.2L359.1,5L358.8,3.9L357.6,3L357.6,2.4L361.8,1.4L363.8,1.5L364.4,0.9L365.5,0.5L366.1,0L509.8,0L509.8,0L509.5,0.9L508.9,2.1L510.3,3.8L511.6,5.4L513.4,8.1L513.9,9.3L514.4,11.1L515.4,11.6L515.2,12L515,12.6L515.7,14.9L517.4,16.6L519.5,17.4L520.6,17.4L522,16.5L523.3,17L526.4,18.7L528.2,20.9L528.9,21.3L531.6,21.6L533.7,21.6L537,22.3L537.5,22.3L538.5,20.5L540.6,19L540.9,17.5L540.5,16.5L539.3,14.8L538.6,13L537.6,12.5L536.7,12.2L534.6,13.2L533.6,13.4L532.7,13.2L531.3,12.1L528.5,9.5L527.1,8.7L526.6,8.1L526,7.3L525.6,5.8L526.4,5.6L527.1,4.5L526.9,1.4L527.9,0.7L528.5,0.5L531.6,1.2L536.1,3.9L536.9,4.1L537.7,3.9L539,3.4L539.3,3.9L540.2,4.2L540.7,4.2L544.2,4.4L548.5,5.6L549.8,5.1L549.8,3.6L549.7,3L550.7,1.3L551.7,0.7L553.2,0.8L553.3,0.3L553.1,0L800,0L800,302.8L799.9,303L799.3,303.4L798.5,303.5L797.6,303.1L796.9,302.6L796.3,302L794.7,300.9L793.4,300.5L792.2,300.8L790.4,301.7L789.8,301.9L789.4,301.1L788.7,299L788.3,297.9L787.7,297.1L787.1,296.4L786.4,295.9L784.8,295.3L783.3,294.1L780.5,291.5L777.8,288.4L777,288L775.7,287.9L773.2,288.6L771.4,288.8L770.6,288.6L770,287.9L769.7,287L769.4,286L769.4,284.9L770.3,283.7L772.8,282.3L775.1,281.4L777.8,281.9L778.6,282L779.4,281.7L780.6,280.6L781.2,280.1L783.1,279.4L782.2,278.9L781.4,278.8L780.7,279.2L780,279.2L778.4,278.2L775.9,277.5L775.3,277L774.7,276L774.6,274.9L775.4,273.4L775.8,271.7L775.6,269.7L775.6,268.7L776,267.1L777.4,266.7L779,264.8L782.4,263.4L786.2,261.1L787.3,260.7L790.3,260.3L791.9,259.9L793.7,259.2L794.8,258.1L793.1,257.6L789.8,257.5L788.6,256.7L788.3,252.9L788.5,249.1L787.8,245.2L785.9,241.9L784.9,241.2L784.5,240L784.6,238.7L784.6,237.6L783.7,236.6L782.2,235.3L781.5,234.8L779.9,234.5L777.4,235.7L775.2,236.2L774.8,236.9L774.7,237.8L774.5,238.4L773.3,240.1L772.9,240.5L772.3,240.6L771.1,240L770.5,240.4L768.1,240.9L766.6,240L766.1,240L762.3,240.6L761.1,240.9L758.9,243.3L757.7,245.6L757.2,246.1L757.2,246.1L756.6,247.4L756.1,247.8L755.4,248L754.9,248.3L754.3,250.1L752.9,252.7L752.2,254.1L751.4,255.3L750.2,256.3L748.9,257L748.5,257.5L747.1,258.3L746.2,259.1L746.4,259.6L747.1,260.7L746.1,260.6L745.7,261.8L746.2,262.5L746.7,263.1L745.5,263.9L745.7,264.8L745.6,265.5L743.4,268.2L742.6,268.5L742.1,269L742.5,269.9L743,270.7L743.9,271.3L743.8,271.8L743.4,272.1L742.8,272.1L742.1,271.9L741.5,272L741,272.3L739.5,275.9L738.8,277L737.7,277.7L735.7,279.7L735,279.9L734.2,279.9L733.8,280.6L734.1,281.8L733.1,281.3L732.2,280.9L731.8,280.9L731.7,281.1L732.8,282L733.3,283.1L733.4,283.8L733.3,284.5L733.1,285L732.7,285.4L733.3,287.5L733.3,288.9L733.1,290.3L733.1,292.6L732.8,293.7L732.6,295L732.8,296.5L732.2,296.4L731.6,295.9L731.7,296.8L731.7,297.6L730.8,299.2L730.2,300.6L730.3,302.3L730.6,303.2L731,304L731.6,304.3L733.6,304.1L735,304.4L736.7,305.2L738.3,305.8L739.7,306.9L740.9,308.4L743,311.5L744.7,314.9L744.1,310L744.8,308.8L745.1,310.2L745.1,312.3L745.5,315.4L746.1,317.5L747,319.2L747.3,320L747.9,323.2L748.4,323.6L749.1,324L750.6,324.5L752.1,325.6L753.1,327.6L753.8,328L754.5,328.2L759.1,331.1L761.8,333.2L763.3,334.4L765,336L765.7,336.3L766.4,336.3L767.9,336.8L769.3,337.3L772.1,339L776.3,341.9L777.4,342.8L778.3,343.9L779.3,345.4L780.5,346.5L784.6,348.9L786.2,349.7L788.8,350.6L789.6,350.7L790.6,350.4L792.2,349.7L793.9,349.7L794.9,349.8L795.9,350.2L796.9,350.6L798.4,352.4L795.6,352.9L793,354.2L791.7,355.3L790.5,356.6L789.5,358.1L789.3,360.2L790.1,364.4L790.5,368.5L791.1,370.2L792.3,371.6L792.5,372.5L792.1,373L791.8,374L792.2,377.7L792.1,378.6L791.7,379.2L791.4,378.8L791.1,378L789.6,377.7L789.4,378.8L789.6,380.9L789.5,383.2L789.6,383.6L792.1,389.5L792.4,390.2L794.2,394L795.3,395.9L796.5,397.8L797.8,399.3L799.3,400.7L800,400.9L800,525ZM363.7,0L362.7,0.2L362.1,0.2L361.6,0.4L360,0.4L360,0L363.7,0ZM342.8,509.5L342,509.7L341.2,509.2L341,508.8L342.2,508.6L342.7,508.9L342.9,509.3ZM341.4,430.6L340.8,430.7L340.5,430.5L340.3,430.3L340.6,429.6L341.7,430.1L341.7,430.4ZM312.6,495.4L311.9,495.5L311.1,494.9L311.1,494.1L311.2,493.8L312.3,494.3L312.5,495ZM276.8,206.5L275.4,206.8L275,206.6L275.2,206.5L276.4,206.3ZM272.7,206.7L270.7,206.6L270,206.3L270,206.1L270.5,206.1L272.2,206.3L272.7,206.6ZM264.1,207.8L262,208.7L261.9,208.5L263.3,207.6ZM266.5,206.9L265.5,206.9L265.2,206.5L267.5,206.3L268.9,206.3L269.2,206.4ZM376.9,393.2L379.2,393.7L380.9,393.5L382.4,393.8L383.3,394.4L383.5,394.7L382.3,394.7L380.9,394.4L379.3,395L377.9,394.7L377.4,394.3L377.1,393.9ZM383.6,391.1L382.8,391.3L377.3,391.1L375.7,390.7L373.9,389.8L373.5,389.5L375.4,389.3L377,389.6L377.5,390.2L382,390.8ZM378.6,388.6L376.7,388.6L375,388.3L374.1,387.8L374.2,387.3L374.5,386.6L376.4,386.7L379.3,387.3L379.9,387.9L379.7,388.2ZM171.7,252.9L171,253.9L170.1,253.2L170.1,252.9L171.4,252.6L171.6,252.7ZM175.7,258.7L175.5,259.5L175,259.6L174.7,259.2L173.9,259L173.1,258.9L173.7,257.5L175.1,258.1ZM788.8,259.7L788.7,259.9L787.8,259.8L787.1,259.4L787.2,258.3L787.8,258.1L788.6,258.8ZM738.5,281.8L738.4,282.1L737.3,280.9L736.9,280L737.1,279.4L738.1,280.7ZM397.2,122.5L396.8,122.7L396.7,122.7L396.9,121.9L397.1,121.6L397.7,121.2L397.8,121.3ZM398.7,115.1L398.5,115.7L398.3,115L398.4,114.8L398.5,114.2L398.9,113.8L399.6,114L399.6,114.2L399,114.8ZM556.5,324.1L558.3,324.6L556.6,324.7L552.9,324.6L551.2,324.1L550.7,323.4L550.3,322.3L551.3,323.3L552.1,323.7ZM436.8,124.5L436.1,125.4L435.7,125.1L435.4,124.7L434.6,126.7L433.6,127L432.9,126.7L433,126L432.2,124.2L431.3,123.7L430,123.7L429,123L432.6,122.3L432.9,121.4L433.5,120.4L434.1,120.3L434.6,120.5L434.7,121.2L434.8,121.5L436.4,121.7L437.2,122.9L437.5,124.3ZM440.8,128.9L440.1,129.1L438.3,128L438.6,127.2L439.1,126.9L440.6,127.3L440.9,128.5ZM519.5,3.2L519.9,3.8L520.3,4.8L520.2,5.5L520.5,6.1L520.2,6.6L519.1,5.4L518.7,5.5L518.1,5.1L517.7,4.2L518,3.8L518.2,4L518.8,3.1ZM529,503.9L528,504.3L527.7,504.3L527.2,503.6L527.5,501.7L526.9,500.5L526.8,500L527.5,499.2L527.9,498.1L529.1,496.8L532.5,495L533.3,494.8L533.4,495.8L532.5,498.6L531.6,500.1L532.1,501.1L530.4,501.7ZM520.6,512.7L520.2,513.7L519.6,513L519.7,512.1L519,510.7L519.9,508.4L519.8,507.4L520.6,506.7L520.6,508.5L520.1,510L520.9,511.1L521.4,512.4ZM528,493.4L527.7,493.7L527,493L526.9,492.6L527.6,492.1L527.9,491.9L528,492.2L528.1,492.9ZM515.9,488L514.6,488.4L514.7,487L514,486.1L515,486.5L515.8,487.1L516.1,487.3L516.1,487.7ZM515.4,492L515,492.1L515.4,491.2L516.7,489.9L518.7,488.7L519.3,488.5L520.6,489L518.5,490.2L518,490.8L516.4,491.1ZM496,490L494.9,490.7L494,489.9L493.3,488.5L495.4,486.2L495.9,486.3L496.3,486.8L496.4,488.7ZM492.2,488.6L491.3,490L490.4,490L489.9,489.4L490.4,488.1L491.5,487.3L492.1,487.5L492.1,488.4ZM496,499.7L495.4,500.6L494.5,500.4L494.8,500L495,499.6L495,498.9L494.7,498.6L494.8,498.4L495.7,499ZM494.2,495.1L494,495.4L492.9,494.4L492.4,493.8L492.9,493.3L494.5,494.3ZM511.8,474.1L513.5,474.4L514,474.3L514.8,474.4L515.1,475.4L514.1,475.7L512.4,476.8L511.6,476.7L510.6,476L509.2,476.1L508.7,475.9L509.4,474.8L510.7,474.2ZM501.7,479.9L501,480L501.2,479.3L502.3,478.1L503.9,477.8L505.4,477.1L505.7,477L505.1,478L504,479ZM500.5,492.5L499.3,492.8L498.9,492.7L499.6,492.3L500.1,492L500.3,491.6L501.5,490.8L502.2,489.9L503.1,490.4L502,490.8ZM509,495.1L508,495.6L507.4,496.5L506.5,496L506.4,495.2L507.3,495.4L507.9,494.8L507.6,494.3L508.4,494.5ZM479.1,481.2L478.3,482.1L478.1,480.9L478.5,479.5L479.3,479.4L479.6,479.9ZM480.5,485L479.8,485.6L480,484.4L479.5,483.8L479.8,483.3L480.3,482.8L480.6,483.2L481.1,483.9ZM482.6,494.6L482.7,495.6L482.6,496L479.9,496.7L480,495.5L480.2,495.1L481.1,495.6L481.5,495.3L481.6,495ZM487.1,481.9L487.2,483.7L486.8,483.7L486.6,483.4L486.6,482.8L486.6,481.7ZM487.4,477.4L487.1,478.6L486,477.3L484.8,476.5L484.3,475.8L483.6,475.4L483.3,474.3L484.1,473.8L484.4,473.8L485.4,475L486.8,475L486.7,475.8L487.2,476.8ZM491.2,479.8L490.8,480.9L489.9,480.8L488.4,479.8L487.9,479.3L487.6,478.8L488.2,478.7L488.9,479.2L490.7,479.3ZM484.9,491.8L484.6,491.9L484.2,491.2L484.1,490.5L484.2,490.1L484.7,490L485.4,491.2ZM501.5,468.3L500.3,469.4L498.7,468.1L498.5,467.7L499.4,467.1L499.9,466.2L499.4,465.1L497.8,463.8L497.6,462.6L499.8,462L501.1,462.8L501.8,462.8L501.7,463.7L501.8,464L502.1,466.8L501.6,467.2L501.5,468ZM503.8,449.2L503.7,450.2L505.6,451.7L506.4,452.7L506.7,453.7L506.6,454L505.8,453.5L505.2,453.4L505.5,454.1L506.2,454.6L505.2,455.1L504.1,455.2L501,454.7L500.3,453.8L501.9,452.2L502.3,451.6L501,451.8L499.8,453.6L497.5,453.1L496.8,452.5L496.6,452.2L497.4,450.6L498.9,450.5L499.6,450.1L500.6,449.5L500.6,448.8L502.9,448.4ZM469.7,456L469.1,456.6L468.2,456.4L467.1,454.6ZM471,455.1L470.4,455.4L471,454L472,453.2L471.6,454.4ZM481.8,460.2L480.4,460.7L480.1,460.7L480.4,460.1L480.3,459.9L478.9,459.1L479,457.8L479.1,457.5L480.2,458L480.5,459.1ZM492.6,431.8L491.2,432.4L489.5,431.2L491,430.4L491.8,430.8L492.3,431.2ZM490.1,439.6L489.7,440.2L489.4,441.2L489.3,442.6L488.6,442.7L488.1,442.5L487.9,441.9L487.8,441.3L487.5,441.3L487.3,442.1L487.1,442.4L486.3,442.6L485.5,442.2L485.4,441.2L485.1,440.1L485.2,439.7L487.5,439.4L488.2,440.2L489,439.6L489.3,439.1L490.2,438.7ZM480.7,429.7L479.1,430.5L477.3,429.5L477.3,428.8L478.1,427.3L478.5,426.9L479.8,426.9L480.5,427.8L480.7,428.2L480.6,429ZM496.8,436.3L493.8,437.1L492.9,436.7L493.7,435.6L495.4,434.8L495.9,434.7L496.8,435.6ZM175.8,170.8L173.2,172.2L172.6,171.6L171.9,171.6L171.7,171.4L172.3,170.8L173.3,169.3L174.3,168.8L175.9,167.3L176.8,167.1L177.1,167.3L177.2,167.5L176.9,169.6L176.2,170.2ZM169.3,125.4L168.8,125.3L168.8,125.1L170.1,124.3L170.7,124.3L170.8,124.5L170.2,125ZM176.2,148.2L175,147.9L174.7,147.6L174.3,147L174.5,144.7L175,143.9L175.4,143.6L175.7,143.4L176.3,143.5L176.8,144.1L176.9,144.6L176.8,146.2L176.5,147.6ZM175.2,131.8L171.3,131.5L170.2,131L170.2,130.5L170.6,130.3L171.6,130.4L172.8,128.4L171.7,126.8L171.7,126.5L172,126.1L172.2,126L173.3,125.8L173.7,125.8L174,126L174.5,126.8L174.8,128.2L175.7,128.8L176.1,129.5ZM169.7,137.4L169.3,139.5L169.2,140.9L169,141.4L168.5,141.9L166.8,142.2L166.3,142L166.3,141.8L167,141.1L167,140.1L167.4,139.4L167.3,139.3L167,139.2L165.5,140L165.1,140L165.2,139.8L165.8,138.9L166,138.3L166.3,138L166.7,137.7L167.2,137.6L167.5,137.6L167.7,138L168.8,137.5ZM170.5,139.7L170.2,139.8L169.8,139.6L169.7,139.3L169.7,138.9L170,138.2L170.4,137.7L171.9,137.3L171.5,136.9L171.5,136.7L172.1,136.1L173.7,135.5L174,135.5L174.3,135.6L173.1,137.2ZM236.7,76.6L236.4,76.8L236.2,74.9L237.3,73.1L237.9,73.4L237.9,73.9L237.7,74.4L237.3,74.3L237.3,74.5L237.1,75.4L236.8,76.4ZM234.7,75.7L234.5,76.8L235,76.7L235.3,77.9L235.6,78L236.3,77.7L235.9,78.7L234.5,81.4L234.2,81.9L233.9,82.7L233.7,82.8L233,84.5L232.5,85L231.8,86.3L231.6,86.4L231.3,85.7L232.4,83.8L232.9,82.6L233,81.9L232.9,81.3L232.2,81.1L231.5,81.2L231.5,80.8L231.6,80.3L231.5,80.2L230.7,80L230.6,79.8L230.5,79.3L230.6,79L231.4,78.9L232,79.2L233.2,78.8L233.2,76.5L232.5,76L232.4,75.8L232.6,75.4L233.1,75.4L234.1,74.4L234.6,74.4L235.1,74.5ZM240.2,72.3L240.2,72.5L239.4,73.8L239.2,74.3L238.6,74.1L238.5,73.9L238.6,73.1L239,72.3L239.1,72.1L239.3,72L239.5,72.3L239.9,71.9L240.1,72ZM210.8,99.5L210.3,99.6L209.8,99.4L209.4,98.3L209.3,97.5L209.5,97.1L209.9,97L210.5,97.5L210.6,98.4L210.5,98.9L210.5,99.1L210.9,99.4ZM173.4,185.4L173.6,185.8L174.7,186.1L174.1,186.7L172.8,187.1L171.8,187.6L170.7,187.9L170.5,187.1L170,186.9L169.6,185.3L170.2,183.2L171.3,183L172.7,183.5ZM218.2,94L217.2,93.7L218,92.9L218.6,92.8L219.7,93.3L219.4,93.6ZM212.5,101L212.4,101L212.2,100.6L212,99.4L212.9,99.4L213.2,99.7L212.9,100.1ZM212.9,96L212.7,96.3L213.3,96.5L214.1,97.1L214.7,97.4L215,97.9L214.5,98.6L214.1,98.8L213.8,98.7L213,97.6L211.5,97.5L211.2,97.3L211.1,97.1L211.1,96.8L211.3,96.2L211.3,96L210.6,96.4L210.4,96.2L210.3,96L210.4,95.4L210.7,94.7L211.4,93.7L211.9,93.6L212.7,94L213.3,94.9L213.5,95.3L213.4,95.6ZM200.6,42.1L200.2,42.7L200,42.6L199.6,41.6L199.2,41L199.1,40.6L199.2,39.9L199.5,40L199.9,40.3L200.6,41.2L200.7,41.8ZM197.8,47.7L197.7,48.2L197.6,48.1L197.3,47.4L196.9,45.7L197,44.5L197.2,44L197.4,44.2L197.4,44.7L198.1,45.3L198.2,45.6L198,46.1L198,46.8ZM198.4,35.3L198.9,36.2L198.9,36.7L198.4,37L197.9,36.9L197.4,36.6L196.6,35.8L196.7,34.7L197.4,34.9L198.2,35ZM203.1,35.4L202.1,37.5L201.8,37.4L201.5,36.6L201.1,36.3L200.9,36.6L200.8,37L200.9,37.3L200.9,39L200.8,39.4L200.7,39.6L200.2,38.9L199.4,36.5L199.5,33.1L201.3,33.2L202.1,34.4ZM216.4,94.3L215.6,94.4L215.4,94L215.7,93L215,92.3L214.6,91.8L214.5,91.2L214.6,91.1L215.3,91L215.9,92.3L216,93.2L216.6,93.6L216.7,93.8ZM204.9,35.5L204.2,36.6L203.7,36.2L203.6,36L203.6,35.7L204,34.9L204.5,33.6L204.6,34.8ZM183.2,98.2L181.1,100.6L180.7,100.5L180.1,101.1L178.7,101.5L179.6,101.8L179.8,102.2L179.6,102.7L179.3,103L177.5,103.8L176.5,104L175,105L174.6,104.8L173.8,105.5L173.2,105.7L173,105.6L172.8,105.4L172.5,104.3L173.9,103.9L174.2,103.5L175.1,103.2L175.1,103.1L174.2,102L173.9,101.4L174.1,101.2L174.8,100.8L174.6,100.7L174.5,100.3L174.2,100.1L174.2,99.8L174.4,99.1L174.8,98.4L175.2,98.2L175.5,98L175.7,97.9L176.1,98.3L176.4,99L177.1,99L177.8,99.4L177.9,99.3L177.8,97.7L178,97.5L178.5,97.2L180.5,96.9L183.1,95.9L183.7,95.8L183.8,96.1L183.7,97.1ZM174.3,120.3L174,120.4L173.7,120.3L173.5,119.9L173.4,119L174.5,118.8L174.8,119.3L174.8,119.7L174.6,120.1ZM178.7,112.1L178.4,112.8L177.9,113.6L177.8,114.5L177.6,115.2L177.9,115.5L178,115.9L179.5,116.7L181.1,117.2L181.2,117.5L181.1,118L180.7,118.3L179.6,118.9L178.1,119.9L177.7,120L177.3,119.9L177.2,119.7L177.8,117.3L176.6,117.2L175.8,116.9L175.4,116.4L175.2,115.7L175.1,114L173.3,112.7L173,111.8L173,111.2L173.2,111L173.8,110.5L174.3,110.9L174.7,110.9L174.9,110.7L175,110.5L174.9,109.9L175,109.7L177.2,109.8L177.8,108.8L178.3,108.9L178.6,109.4L178.9,110.7ZM170.7,106L171.3,107.3L170,108.5L168.9,108L167.6,106.4L167.7,106.1L168,105.8L168.3,105.7L168.6,105.7L168.9,106L169.6,106L170,106.2ZM166.9,114.9L166.5,114.9L166.1,114.6L165.9,114.3L166,113.2L166.2,112.6L166.7,111.5L167.2,110.2L168.2,110.5L168.3,110.8L167,114.8ZM123,156.6L122.8,157L122.4,156.2L122.3,155.4L120.6,154.4L121.6,154.1L121.9,154.4L123.2,155L123.4,155.4ZM164.6,116.8L163.8,116.7L163.5,116.5L163.5,116.3L163.9,115.8L164.6,115.8L164.9,116.3L164.8,116.6ZM427.1,99.6L426.5,99.7L425.6,98.9L425.5,98.6L425.8,98.4L425.5,97.8L425.6,97.5L426.3,98L426.7,98.5L426.3,98.7L427,99.3ZM407.6,102.9L407.7,103.3L407.3,103.2L407.1,103.3L406.9,103.8L406.6,103.6L406.4,103L406.6,102L407.3,101.9ZM410.3,100.1L410.6,100.1L410.7,99.9L411.1,100L411.8,100.6L412,101L412.4,101.1L412.6,101.5L412.1,102.7L411.8,102.7L411.5,102.6L411.1,102.7L410.8,102.9L410.8,103.4L410.8,104.4L408.8,104.6L408.3,104.4L407.7,102.1L407.8,101.5L408.2,101.3L408.6,101.2L408.6,102.4L409.2,102.3L409.3,101.5L409.3,100.9L409.2,100.7L408.8,100.4L408.6,100.1L408.9,99.4L409.4,99.2L409.9,100ZM418.2,51.1L418.3,51.5L418.8,51.4L419.3,50.7L419.8,51L419.8,51.8L419.5,51.8L419.4,51.7L419.1,52.2L419,52.4L418.6,52.6L417.7,51.9L417.2,50.6L418.3,50.5L418.2,50.9ZM404,141.1L403.9,142.2L403.4,142.1L402.9,141.4L403.8,140.2L405.1,140.2L405.6,140.4ZM379.8,168.6L379.3,169.5L378.8,169.4L378.6,168.2L378.6,165.3L378.8,163.9L380.9,158.7L381.8,158.3L383.1,155.2L383.5,153.8L384.1,152.5L384.4,151.4L384.7,150.9L385.2,151.1L385.5,151.3L384.9,152L385,152.9L384.9,153.2L383.3,157L382.8,159.4L382.3,160ZM365.3,189.6L365,189.9L363.4,189.3L361.5,188.1L361.9,185.8L362.4,184.8L365.9,187.6L365.9,188.5ZM351.4,199.7L351.5,200.9L351.2,201.4L350.2,200.4L349,200.4L348.3,201.8L347.8,201.9L346.2,200.4L346,199.7L345.9,199.2L346.3,197.3L346.3,196.7L346.9,196.1L347,195.2L348,194.2L348.9,194.3L349.1,195.1L349.5,195.7L350.8,196.4L351,196.7L351.1,197.2L350.4,197.9L350.2,198.3L350.3,199ZM340.7,189.2L340.3,189.4L338.8,189.1L337.1,190.1L336.5,189.7L336.8,189L337,188.7L337.6,188.5L338,188L338.2,187.3L338.5,187.7L339.5,188L340,188.2L340.4,188.6ZM342.6,178.6L341.7,179.3L341.5,179.2L341.3,178.2L341.8,177.7L342.1,177.2L342.3,177.2L342.5,177.8ZM329.1,189.5L330.7,190.7L331.9,190.7L332.6,191.2L332.8,191.9L332.7,193.4L331.8,193.7L330.9,193.5L329.6,194L325.7,191.2L326,189.2L326.2,188.4L328.2,188.4ZM320.5,189.4L319.9,189.5L319.2,189.1L318.1,187.5L318,187.2L318.6,187.5L319.3,188.3L319.9,188.5L320.7,189.2ZM316.5,188.3L315.5,188.4L315,188L314.1,187.7L314.1,185.1L314.1,184.9L314.6,185.2L316.1,186.5L316.5,187.9ZM322.8,191.3L322.3,191.3L321.9,189.9L321.9,189.5L322.7,188.7L323.2,187.7L324.5,186.3L325.3,184.6L325.6,184.6L325.1,186.2L323.2,190.5ZM323.4,173.8L323.2,174.1L322.6,173.7L322.7,172.6L323,171.6L322.8,170.7L323.2,170.2L323.9,171.6L324,172.2L323.7,172.9ZM327.6,197.4L326.1,197.3L325.6,196.5L325,196.3L325.4,195.5L325.8,195.2L327.2,195.9L327.6,197ZM330.1,149.5L329.6,149.8L328.4,149.2L329.1,148.5L330.5,148.2L331.3,148.4L330.3,149.1ZM299.3,187.9L299.1,188.2L299.5,185.9L300.9,183.5L301.3,183.6L300.8,184.2L300.6,184.7L300.3,185.6L300.3,186.1L302.7,186.6L302.4,187L299.9,187ZM170.6,315.9L169.9,317.2L169.5,315.7L168.7,314.2L168.8,313.1L168.9,312.8L169.9,313.9ZM192,237.4L191,237.7L190.6,238.3L190.3,238.5L189.7,238.5L189.1,238.4L187.3,236.5L186.8,236.4L187.4,235.9L188.9,235.8L189.8,235.3L191.4,236.4ZM261.2,211.4L260,212.4L259.4,211.9L259.3,211.6L259.8,210.8L261.5,209.5ZM299.3,391.1L299.7,391.7L299.7,392.1L299.4,392.5L299.4,393.5L298.4,392.6L296.8,392.8L295.9,392.6L295.7,391.9L296,391.5L297.5,391.6L298,391.4L298.8,391.6ZM268.4,451.9L267.5,453.5L266.8,452.2L266.9,451.2L267.1,450.9L268,451.5ZM269.7,418.6L269.2,419.3L268.6,419.1L268.9,418.6L269.6,417.6L270.3,417.3L270.6,417.6L270.2,418.3ZM216,430.8L215.8,431L212.2,428.3L210.9,427.9L210.7,427.5L210.9,426.5L211,426.1L213.7,426.4L215.7,427.5L216.5,429.6L216.6,430ZM177.8,443.4L177.5,443.6L176.7,443.2L175.4,442.9L175.5,442.2L175.8,441.8L176.1,441.4L176.7,442.5L177.9,442.9ZM176.7,438.9L176.1,439.8L174.2,439.1L173.8,438.5L174.4,437.5L175.1,437.5L175.2,436.6L176,435.9L178.9,435.9L179.4,436.6L179.4,437.4L177.4,438.8ZM346.2,512.6L345.7,513.1L344.4,513L343.3,512.1L343.3,510.4L344.6,510.8L345.8,512ZM359.9,374.8L360.1,375.4L358.6,374.2L358.1,373.4L358,373.1ZM355.4,359.1L353.9,359.4L353.3,358.8L353.1,358.2L351.9,358L351.2,357.2L351.1,356.9L352.1,356.1L352.7,354.8L353.4,355.7L354.2,357.2L354.6,357.6ZM355.5,362.8L355.8,363.6L354.7,362.9L353.7,362.6L353.5,362.1L353.7,361.7L353.9,361.2L354.7,361.3L354.8,361.8ZM359.5,370.1L359.2,370.6L358.5,369.7L357.8,369.1L357.3,368.4L356.3,367.5L356,366.5L354.6,364.4L354.4,363.8L355.1,364.7L355.7,365.2L356.2,365.4L357.5,366.7L358.7,368.4L360.2,369.9L359.9,370ZM359.3,377.1L359.5,377.4L359.5,377.6L358.9,377.3L358.7,377.3L355.8,373.5L355.6,372.8L356.6,373.7ZM361.6,376.3L362.4,377.6L361.6,377.3L360.8,376.5L360.4,375.7ZM351.3,364.3L351.2,365L350.5,364.1L350.2,362.6L349.4,360.2L349.3,359.5L349.8,358.8L349.8,358.2L349.3,356L349.8,355.7L350.2,355.7L350.2,357.1L350.5,358L351.3,359.1L351.1,360.8L351.1,363.2L351.3,363.7ZM388.7,397.2L390.4,398.4L385.4,396.8L386,396.7L386.5,396.7ZM428.4,470.5L428.6,472.5L429.6,472.8L430.9,474.5L430.8,475.4L430.5,475.7L428.4,475L427.9,475.3L427.3,475.2L427,474.2L427,473.9L426.6,473.3L426.3,473.1L425.5,473.9L425,474L425,473.3L425.7,471.4L426,471.1L426.7,471.7L427.2,471.4L427.5,470.4L427.5,469.3L427.7,469ZM432.4,480.1L433.9,481.7L432.7,481.3L431.5,482.5L430,481.2L429,479.9L428.7,479.4L429.7,478.1L430.6,479.4L431.7,479.5ZM429.3,466.7L428.7,466.9L428.3,466.8L427.9,466.9L427.5,467.2L427.5,465.9L427.9,464.2L428.4,463.2L429.2,462.7L429.6,463.5L429.6,466.2ZM430.4,471.4L429.7,471.6L428.8,470L428.5,468.9L428.8,468.8L429.1,468.9L429.5,469.3L429.6,469.8L429.7,470.2L430.1,470.7ZM420.9,453.1L421.2,454L419.5,453.5L418.3,452.7L417.3,450.6L415.1,448.3L415.1,447.6L415.9,447L417.5,446.7L418.3,447L418.7,447.4L418.8,447.8L417.9,448.8L417.7,449.2L418.5,450L418.5,450.3L418.8,451.9L419.2,452.5L420.2,452.9ZM467.9,476.2L467.4,476.6L466.9,476.6L466.4,476.5L466.2,476.2L466.4,476L466.7,475.3L467,475.1L467.4,475.2L467.7,475.4ZM463,505.7L462.9,506.5L461.5,506.1L461,505.3L460.8,503.7L461.2,502.8L461.4,502.6L462.1,503.5L463.5,504.7ZM247.5,231.8L248.4,232.9L248.5,233.2L248.5,233.5L247.2,233.6L246,232.3L245.1,232.4L244.9,231.8L244.9,231.4L245.9,231.3ZM301.9,189.5L301.5,189.9L300.6,189.7L300.1,189.3L300.3,188.9L300.8,188.6L301.2,188.6L301.8,188.9ZM281,205.9L280.1,205.8L280.4,205.4L281.3,205.2L281.8,205.3ZM428.6,99L429.7,99.3L430.1,99.1L430.7,100L429.9,100.6L429.8,101.3L430.2,101.7L430.4,102.3L429.5,102.4L429.1,101.9L428.9,101.2L428.4,100.8L427.9,100.4L428.1,99.9L428.2,99.2ZM422.4,96.6L422.3,97.4L421.7,97.3L421.2,97.5L420.7,96.7L420.4,95.4L420.4,95.2L420.8,94.9L421.1,95.6ZM426,103L425.1,103.6L424.8,103.5L424.9,102.5L425.3,102L426.2,101.9ZM415.7,105.1L415.7,105.5L415,105.6L414.7,105.3L414,105.4L413.9,105.2L414.2,104.8L414.7,104.6L415.3,104.7ZM424.3,103.6L423.5,103.8L423.1,103.4L423.2,103L423.7,102.6L424.3,102.6L424.4,103.1ZM442.9,20L441.8,20.6L441,20.3L440.8,19.3L441.3,18.7L442.2,18.4L443.6,18.8L443.8,19.1L443.1,19.3ZM287.2,78.2L286.4,78.3L285.9,78.1L286.4,76.5L286.8,76.3L287.2,76.3L287.5,77.2ZM318.3,44.9L317.6,44.8L316.7,44.4L316.2,43.7L316.2,43.3L317.4,42.8L318.4,42.6L318.8,43.3L318.7,44.4ZM321.9,39.7L321,39.7L320.5,39.2L321.9,38.7L323.9,38.2L324.2,37.8L324.4,37.8L324.6,38.3L324.6,39.1L324.3,39.5ZM355.4,5.6L354.8,5.6L354.9,4.9L355.3,4.3L355.8,4L356.4,3.9L357.2,3.9L357.4,4.3L356.9,4.7ZM354.9,3.2L354.3,3.3L354.5,2.5L355.1,1.9L355.3,1.4L355.5,0.8L355.9,0.5L356.5,1.1L356.5,2L356.1,2.8ZM344.7,22.1L344.3,22.5L343.4,22.1L341.8,22.2L341.1,21.7L341.8,20.8L343.4,20.1L344.2,20.2L344.8,21.4ZM285.7,91.3L285.4,93.3L284.6,93L284.4,92.2L284.4,91.7L284.7,90.6L284.8,89.4L285.1,88.8L285.4,88.8L285.7,89.9ZM351.2,9.9L350.7,10.4L349.8,10.1L349.8,9.7L350.1,8.8L350.7,8.5L351.3,8.6L351.5,9ZM493.4,482.6L492.1,482.8L492.1,481.5L492.6,481.2L494.1,481.7L494.1,482.1ZM482,488.6L481.5,488.9L480.6,488.6L480.8,487.6L481.3,487.2L482,487.4L482.1,487.8Z"/>
+        <g id="wanderers" aria-hidden="true"></g>
+        <g id="plates"></g>
+        <g id="movers"></g>
+      </svg>
+    </div>
+    <div class="row controls">
+      <button type="button" class="step" id="back">← Back</button>
+      <button type="button" class="primary" id="nextBtn">Next 500 years →</button>
+    </div>
+    <label class="vh" for="time">Time period</label>
+    <input type="range" class="time" id="time" min="0" max="11" step="1" value="0">
+    <p class="detail" id="detail" aria-live="polite"></p>
+    <div class="verdict hidden" id="verdict"></div>
+    <details>
+      <summary>All the regions for this period</summary>
+      <div class="tablewrap" tabindex="0" role="region" aria-label="All the regions for this period"><table id="regTable"></table></div>
+    </details>
+  </section>
+
+  <section class="card hidden after" id="order" aria-labelledby="orderHead">
+    <h2 id="orderHead">Which came first?</h2>
+    <p class="sub">The same arrivals changed more than ancestry, in Britain and across Europe.</p>
+    <p class="sub">Genes are instructions in our DNA, and many come in slightly different versions, called variants. A few variants are linked to how people look. Someone with two copies of the blue-eye variant (one from each parent) usually has blue or other light eyes. Someone with neither of the two light-skin variants usually has darker skin, though skin color depends on many genes.</p>
+    <p class="sub">Farming reached Britain about 4000 BCE and most of Europe earlier.</p>
+    <p class="ask">When did each of these become common in Europe?</p>
+    <div class="sorts" id="sorts"></div>
+    <div class="row"><button type="button" class="primary" id="check" disabled>Check my answers</button><button type="button" class="linkish" id="skipSort">Skip to the answers</button></div>
+    <p class="score hidden" id="score" aria-live="polite"></p>
+  </section>
+
+  <section class="card hidden" id="race" aria-labelledby="raceHead">
+    <h2 id="raceHead">Watch them spread</h2>
+    <p class="sub">Each bar shows the share of people tested across Europe whose DNA carried that variant. Press Play or drag the slider to pick a time period.</p>
+    <div class="slider">
+      <label for="period">Time period: <span class="now" id="barNow"></span></label>
+      <input type="range" id="period" min="0" max="18" step="1" value="0">
+      <div class="row">
+        <button type="button" class="step" id="barPlay" aria-pressed="false">Play</button>
+        <button type="button" class="step" id="barPrev">← Earlier</button>
+        <button type="button" class="step" id="barNext">Later →</button>
+      </div>
+    </div>
+    <div class="bars" id="bars"></div>
+    <p class="halfnote" aria-hidden="true">The gap in each bar marks 50%.</p>
+    <p class="sub" id="tested"></p>
+    <p class="takeaway">The blue-eye gene variant was common among hunter-gatherers and barely changed for thousands of years. One light-skin variant arrived with farmers. Another took about 4,000 more years to appear in over 50% of people tested. Milk digestion came last, long after people started using milk.</p>
+  </section>
+
+
+
+  <section class="card cant hidden after" aria-labelledby="cantHead">
+    <h2 id="cantHead">What this can’t show</h2>
+    <ul>
+      <li><strong>Tiles aren’t people.</strong> Each tile represents 10% of a region’s DNA. Newcomers and the people already there had children together, so over time most people had ancestors from more than one group.</li>
+      <li><strong>Exact numbers.</strong> The map’s percentages were estimated from a public database of ancient DNA and checked against published results for Britain and Germany. They can be off by several points, and each tile rounds to 10%.</li>
+      <li><strong>Real routes.</strong> Newcomers set out from the nearest region that already had their ancestry. Real routes were messier. Migrations took place over many generations, not one long trip.</li>
+      <li><strong>Who stayed and who came.</strong> When a region’s mix changes, the map sends in just enough newcomers to account for the difference. It can’t tell whether the hunter-gatherer ancestry that’s left came from local people or arrived with the farmers. In Britain, most of it arrived with the farmers.</li>
+      <li><strong>Why the mix changed.</strong> DNA can’t say whether earlier people were outnumbered, had fewer surviving children, died of disease, or were driven out. Archaeologists warn against assuming invasions as the cause.</li>
+      <li><strong>Everything.</strong> Three ancestries is a simplification. Each one was already a mix, and other ancestries mattered too, like the one from farther east that shows up in Anatolia. Regions follow modern borders, and a dashed outline means there isn’t enough DNA from that period to update that region.</li>
+      <li><strong>What people looked like.</strong> The bars count gene variants in the people whose remains have been dug up and tested. A variant isn’t a guarantee that a person looks a specific way; for instance, skin color depends on many genes, not just two variants.</li>
+    </ul>
+  </section>
+
+  <section class="card prose hidden after" aria-labelledby="ponderHead">
+    <h2 id="ponderHead">Things to ponder</h2>
+    <ol>
+      <li>Farmer ancestry took about 2,500 years to cross Europe. Steppe ancestry took about 500. What might explain the difference?</li>
+      <li>Pick a region and follow its history. How would you answer someone who asks who its “original” people were?</li>
+      <li>Farming spread mostly because farmers moved, not because hunter-gatherers copied them. Why might it matter whether a way of life expands through people relocating or through ideas spreading to new groups?</li>
+      <li>Look at the DNA bars. The gene variants linked to blue eyes, light skin, and milk digestion each became common at a different time. What does that suggest about sorting people into races based on traits?</li>
+    </ol>
+  </section>
+
+  <details class="card hidden after" id="allNums">
+    <summary><h2 id="allHead">All the numbers</h2><span class="sub">Show the table</span></summary>
+    <p class="sub">Share of all European tested DNA carrying each gene variant (number of people tested in parentheses).</p>
+    <div class="tablewrap" tabindex="0" role="region" aria-labelledby="allHead"><table id="allTable"></table></div>
+  </details>
+
+  <section class="notes prose hidden after" id="sources">
+    <h3>Sources</h3>
+    <p>Brace, Selina, et al. 2019. “Ancient Genomes Indicate Population Replacement in Early Neolithic Britain.” <em>Nature Ecology &amp; Evolution</em> 3(5):765–771. <a href="https://doi.org/10.1038/s41559-019-0871-9">https://doi.org/10.1038/s41559-019-0871-9</a></p>
+    <p>Evershed, Richard P., et al. 2022. “Dairying, Diseases and the Evolution of Lactase Persistence in Europe.” <em>Nature</em> 608(7922):336–345. <a href="https://doi.org/10.1038/s41586-022-05010-7">https://doi.org/10.1038/s41586-022-05010-7</a></p>
+    <p>Furholt, Martin. 2018. “Massive Migrations? The Impact of Recent aDNA Studies on Our View of Third Millennium Europe.” <em>European Journal of Archaeology</em> 21(2):159–191. <a href="https://doi.org/10.1017/eaa.2017.43">https://doi.org/10.1017/eaa.2017.43</a></p>
+    <p>Haak, Wolfgang, et al. 2015. “Massive Migration from the Steppe Was a Source for Indo-European Languages in Europe.” <em>Nature</em> 522(7555):207–211. <a href="https://doi.org/10.1038/nature14317">https://doi.org/10.1038/nature14317</a></p>
+    <p>Heyd, Volker. 2017. “Kossinna’s Smile.” <em>Antiquity</em> 91(356):348–359. <a href="https://doi.org/10.15184/aqy.2017.21">https://doi.org/10.15184/aqy.2017.21</a></p>
+    <p>Lazaridis, Iosif, et al. 2014. “Ancient Human Genomes Suggest Three Ancestral Populations for Present-Day Europeans.” <em>Nature</em> 513(7518):409–413. <a href="https://doi.org/10.1038/nature13673">https://doi.org/10.1038/nature13673</a></p>
+    <p>Lazaridis, Iosif, et al. 2025. “The Genetic Origin of the Indo-Europeans.” <em>Nature</em> 639(8053):132–142. <a href="https://doi.org/10.1038/s41586-024-08531-5">https://doi.org/10.1038/s41586-024-08531-5</a></p>
+    <p>Mallick, Swapan, et al. 2024. “The Allen Ancient DNA Resource (AADR): A Curated Compendium of Ancient Human Genomes.” <em>Scientific Data</em> 11(1):182. <a href="https://doi.org/10.1038/s41597-024-03031-7">https://doi.org/10.1038/s41597-024-03031-7</a></p>
+    <p>Mallick, Swapan and David Reich. 2026. “The Allen Ancient DNA Resource (AADR): A Curated Compendium of Ancient Human Genomes.” Version 66.p1 (released June 8, 2026). Harvard Dataverse. <a href="https://doi.org/10.7910/DVN/FFIDCW">https://doi.org/10.7910/DVN/FFIDCW</a></p>
+    <p>Mathieson, Iain, et al. 2015. “Genome-Wide Patterns of Selection in 230 Ancient Eurasians.” <em>Nature</em> 528(7583):499–503. <a href="https://doi.org/10.1038/nature16152">https://doi.org/10.1038/nature16152</a></p>
+    <p>Patterson, Nick, et al. 2022. “Large-Scale Migration into Britain during the Middle to Late Bronze Age.” <em>Nature</em> 601(7894):588–594. <a href="https://doi.org/10.1038/s41586-021-04287-4">https://doi.org/10.1038/s41586-021-04287-4</a></p>
+    <p>How the map’s numbers were made: ancestry percentages were calculated for this page from the AADR’s 1240K data set (4,486 people with a date between 12,000 and 1000 BCE, a location in one of the nine regions, and a passing quality rating). For each region and 500-year period, the page compares the group’s DNA with reference groups (hunter-gatherers from western Europe and from Russia, early farmers from northwestern Anatolia, and Yamnaya herders), using 13 distant populations as yardsticks. This is a simplified version of a standard method, not a published analysis. Checks against published estimates (hunter-gatherer / farmer / steppe): England and Wales, Neolithic, 24 / 76 / 1 here and 21 / 77 / 3 in Patterson et al. 2022; England and Wales, Iron Age, 10 / 42 / 48 here and 14 / 38 / 49; Corded Ware burials in Germany, 70% steppe here and about 75% in Haak et al. 2015. A region needs at least five people in a period, and a clear enough result, to get a new estimate. Otherwise it keeps its earlier estimate, or, in its earliest periods, combines everyone tested from those early periods. An ancestry isn’t shown until it reaches about 10% and is clearly above the margin of error. In the Balkans, local hunter-gatherers are the hunter-gatherer reference. In Anatolia, farmers before 5500 BCE are counted as the farmer reference itself. Regions: Britain (United Kingdom, Ireland); Scandinavia (Denmark, Sweden, Norway, Finland, Estonia, Latvia, Lithuania); France (France, Belgium, Netherlands, Luxembourg, Channel Islands); Central Europe (Germany, Switzerland, Austria, Czechia, Poland, Slovakia, Hungary); Iberia (Spain, Portugal); Italy (Italy, Malta); Balkans (Slovenia, Croatia, Bosnia and Herzegovina, Serbia, Montenegro, Kosovo, North Macedonia, Albania, Bulgaria, Romania); Steppe (eastern Ukraine and southern Russia); Anatolia (Turkey). Greece is left out because Bronze Age Greeks had ancestry from the Caucasus region that this three-way picture can’t separate.</p>
+    <p>How the bars were made: a variant’s percentage is the share of tested people whose sampled DNA read carried it. The variants are rs12913832 (HERC2, blue eyes), rs1426654 (SLC24A5) and rs16891982 (SLC45A2) for light skin, and rs4988235 (LCT, milk digestion). Checks: the SLC24A5 variant in early European farmers (94% here; about 90% in Mathieson et al. 2015) and the LCT variant in Iron Age Britain (48% here; about 50% in Patterson et al. 2022). Map outlines: Natural Earth (public domain), via world-atlas.</p>
+    <h3>How to cite this page</h3>
+    <p>Sharp, Gwen. 2026. “Who Settled Europe?” https://gsharpokie.github.io/ancienteurope/</p>
+    <p>Spot an error? <a href="https://github.com/gsharpokie/ancienteurope/issues/new">Suggest a correction</a> (needs a free GitHub account).</p>
+  </section>
+
+  <details class="a11y" id="accessibility">
+    <summary>Accessibility information</summary>
+    <p>This page aims to meet <a href="https://www.w3.org/TR/WCAG21/">WCAG 2.1</a> Level AA, so it works for people who use screen readers, keyboards, or screen magnification.</p>
+    <ul>
+      <li>All buttons, sliders, and links can be reached and used with a keyboard, and show a visible outline when selected.</li>
+      <li>The map has a text equivalent: each region is a button that reads out its mix, and “All the regions for this period” opens a table of every region’s numbers.</li>
+      <li>The DNA bars show their percentages as text, and “All the numbers” opens a table of every period.</li>
+      <li>The travel animation is skipped for anyone whose device is set to reduce motion.</li>
+      <li>Each kind of ancestry has its own shape as well as its own color, so color isn’t the only way to tell them apart.</li>
+      <li>Text meets WCAG AA color contrast standards in both light and dark mode.</li>
+      <li>The page fits narrow phone screens without sideways scrolling.</li>
+    </ul>
+    <p>I checked it in November 2026 with automated accessibility testing (axe-core) plus keyboard and small-screen checks. It hasn’t yet been tested by people who use screen readers every day, so there may be problems I haven’t caught. If something doesn’t work for you, please <a href="https://github.com/gsharpokie/ancienteurope/issues/new">let me know</a> (needs a free GitHub account).</p>
+  </details>
+
+  </main>
+  <footer>Created by Gwen Sharp (<a href="https://x.com/gsharpokie">@gsharpokie</a>). Licensed under <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>.</footer>
+</div>
+
+<script id="data" type="application/json">{"europe":{"labels":["Before 6500 BCE","6500–6000 BCE","6000–5500 BCE","5500–5000 BCE","5000–4500 BCE","4500–4000 BCE","4000–3500 BCE","3500–3000 BCE","3000–2500 BCE","2500–2000 BCE","2000–1500 BCE","1500–1000 BCE"],"regions":[{"name":"Britain & Ireland","short":"Britain","x":175,"y":185,"rows":[{"pct":[90,10,0,0],"fig":[10,0,0,0],"n":4,"held":true,"pooled":5},{"pct":[90,10,0,0],"fig":[10,0,0,0],"n":0,"held":true,"pooled":5},{"pct":[90,10,0,0],"fig":[10,0,0,0],"n":0,"held":true,"pooled":5},{"pct":[90,10,0,0],"fig":[10,0,0,0],"n":0,"held":true,"pooled":5},{"pct":[90,10,0,0],"fig":[10,0,0,0],"n":0,"held":true,"pooled":5},{"pct":[90,10,0,0],"fig":[10,0,0,0],"n":1,"held":true,"pooled":5},{"pct":[24,76,0,0],"fig":[2,8,0,0],"n":83,"held":false},{"pct":[25,74,1,0],"fig":[3,7,0,0],"n":61,"held":false},{"pct":[24,76,0,0],"fig":[2,8,0,0],"n":17,"held":false},{"pct":[13,36,51,0],"fig":[1,4,5,0],"n":54,"held":false},{"pct":[10,36,55,0],"fig":[1,4,5,0],"n":42,"held":false},{"pct":[12,38,50,0],"fig":[1,4,5,0],"n":48,"held":false}]},{"name":"Scandinavia & Baltic","short":"Scandinavia","x":385,"y":112,"rows":[{"pct":[96,4,0,0],"fig":[10,0,0,0],"n":11,"held":false},{"pct":[95,5,0,0],"fig":[10,0,0,0],"n":8,"held":false},{"pct":[95,5,0,0],"fig":[10,0,0,0],"n":16,"held":false},{"pct":[93,5,1,0],"fig":[10,0,0,0],"n":20,"held":false},{"pct":[89,7,4,0],"fig":[10,0,0,0],"n":12,"held":false},{"pct":[89,11,0,0],"fig":[9,1,0,0],"n":21,"held":false},{"pct":[46,52,2,0],"fig":[5,5,0,0],"n":23,"held":false},{"pct":[27,69,4,0],"fig":[3,7,0,0],"n":88,"held":false},{"pct":[26,45,29,0],"fig":[3,4,3,0],"n":79,"held":false},{"pct":[17,30,54,0],"fig":[2,3,5,0],"n":52,"held":false},{"pct":[14,35,50,0],"fig":[1,4,5,0],"n":31,"held":false},{"pct":[15,32,54,0],"fig":[2,3,5,0],"n":29,"held":false}]},{"name":"France & Low Countries","short":"France","x":190,"y":335,"rows":[{"pct":[98,2,0,0],"fig":[10,0,0,0],"n":21,"held":false},{"pct":[98,2,0,0],"fig":[10,0,0,0],"n":3,"held":true},{"pct":[98,2,0,0],"fig":[10,0,0,0],"n":2,"held":true},{"pct":[66,34,0,0],"fig":[7,3,0,0],"n":17,"held":false},{"pct":[20,80,0,0],"fig":[2,8,0,0],"n":104,"held":false},{"pct":[20,80,0,0],"fig":[2,8,0,0],"n":45,"held":false},{"pct":[31,69,0,0],"fig":[3,7,0,0],"n":17,"held":false},{"pct":[27,69,4,0],"fig":[3,7,0,0],"n":38,"held":false},{"pct":[34,62,4,0],"fig":[4,6,0,0],"n":34,"held":false},{"pct":[19,48,33,0],"fig":[2,5,3,0],"n":43,"held":false},{"pct":[12,43,45,0],"fig":[1,4,5,0],"n":29,"held":false},{"pct":[8,37,55,0],"fig":[1,4,5,0],"n":21,"held":false}]},{"name":"Central Europe","short":"Central Europe","x":370,"y":265,"rows":[{"pct":[99,0,1,0],"fig":[10,0,0,0],"n":7,"held":false},{"pct":[99,0,1,0],"fig":[10,0,0,0],"n":5,"held":true},{"pct":[23,77,0,0],"fig":[2,8,0,0],"n":28,"held":false},{"pct":[9,91,0,0],"fig":[1,9,0,0],"n":341,"held":false},{"pct":[13,87,0,0],"fig":[1,9,0,0],"n":103,"held":false},{"pct":[16,81,3,0],"fig":[2,8,0,0],"n":79,"held":false},{"pct":[23,77,0,0],"fig":[2,8,0,0],"n":53,"held":false},{"pct":[31,67,2,0],"fig":[3,7,0,0],"n":93,"held":false},{"pct":[14,54,32,0],"fig":[2,5,3,0],"n":151,"held":false},{"pct":[9,38,53,0],"fig":[1,4,5,0],"n":326,"held":false},{"pct":[12,38,50,0],"fig":[1,4,5,0],"n":163,"held":false},{"pct":[14,42,45,0],"fig":[1,4,5,0],"n":82,"held":false}]},{"name":"Iberia","short":"Iberia","x":105,"y":425,"rows":[{"pct":[100,0,0,0],"fig":[10,0,0,0],"n":2,"held":true,"pooled":5},{"pct":[100,0,0,0],"fig":[10,0,0,0],"n":3,"held":true,"pooled":5},{"pct":[100,0,0,0],"fig":[10,0,0,0],"n":5,"held":false},{"pct":[33,67,0,0],"fig":[3,7,0,0],"n":14,"held":false},{"pct":[43,51,6,0],"fig":[5,5,0,0],"n":7,"held":false},{"pct":[43,51,6,0],"fig":[5,5,0,0],"n":3,"held":true},{"pct":[22,76,2,0],"fig":[2,8,0,0],"n":21,"held":false},{"pct":[24,72,3,0],"fig":[2,8,0,0],"n":38,"held":false},{"pct":[25,75,0,0],"fig":[3,7,0,0],"n":110,"held":false},{"pct":[21,66,13,0],"fig":[2,7,1,0],"n":59,"held":false},{"pct":[19,63,18,0],"fig":[2,6,2,0],"n":127,"held":false},{"pct":[14,63,23,0],"fig":[2,6,2,0],"n":19,"held":false}]},{"name":"Italy","short":"Italy","x":322,"y":425,"rows":[{"pct":[97,3,0,0],"fig":[10,0,0,0],"n":15,"held":false},{"pct":[97,3,0,0],"fig":[10,0,0,0],"n":2,"held":true},{"pct":[22,72,6,0],"fig":[2,8,0,0],"n":6,"held":false},{"pct":[1,91,8,0],"fig":[0,10,0,0],"n":13,"held":false},{"pct":[12,88,0,0],"fig":[1,9,0,0],"n":5,"held":false},{"pct":[13,87,0,0],"fig":[1,9,0,0],"n":6,"held":false},{"pct":[12,88,0,0],"fig":[1,9,0,0],"n":6,"held":false},{"pct":[15,85,0,0],"fig":[1,9,0,0],"n":9,"held":false},{"pct":[8,86,6,0],"fig":[1,9,0,0],"n":9,"held":false},{"pct":[14,80,5,0],"fig":[2,8,0,0],"n":40,"held":false},{"pct":[8,77,15,0],"fig":[1,8,1,0],"n":31,"held":false},{"pct":[16,77,7,0],"fig":[1,8,1,0],"n":29,"held":false}]},{"name":"The Balkans","short":"Balkans","x":462,"y":368,"rows":[{"pct":[98,2,0,0],"fig":[10,0,0,0],"n":42,"held":false},{"pct":[66,34,0,0],"fig":[7,3,0,0],"n":12,"held":false},{"pct":[28,72,0,0],"fig":[3,7,0,0],"n":54,"held":false},{"pct":[3,97,0,0],"fig":[0,10,0,0],"n":13,"held":false},{"pct":[7,88,5,0],"fig":[1,9,0,0],"n":55,"held":false},{"pct":[7,89,4,0],"fig":[1,9,0,0],"n":130,"held":false},{"pct":[15,84,1,0],"fig":[2,8,0,0],"n":55,"held":false},{"pct":[26,61,13,0],"fig":[3,6,1,0],"n":10,"held":false},{"pct":[2,49,49,0],"fig":[0,5,5,0],"n":47,"held":false},{"pct":[9,51,40,0],"fig":[1,5,4,0],"n":12,"held":false},{"pct":[11,54,35,0],"fig":[1,5,4,0],"n":70,"held":false},{"pct":[10,55,35,0],"fig":[1,5,4,0],"n":51,"held":false}]},{"name":"The steppe","short":"Steppe","x":650,"y":255,"rows":[{"pct":[97,3,0,0],"fig":[10,0,0,0],"n":18,"held":false},{"pct":[91,9,0,0],"fig":[10,0,0,0],"n":8,"held":false},{"pct":[91,9,0,0],"fig":[10,0,0,0],"n":17,"held":true},{"pct":[72,3,25,0],"fig":[7,0,3,0],"n":105,"held":false},{"pct":[31,0,69,0],"fig":[3,0,7,0],"n":44,"held":false},{"pct":[3,0,97,0],"fig":[0,0,10,0],"n":33,"held":false},{"pct":[12,3,85,0],"fig":[1,0,9,0],"n":32,"held":false},{"pct":[0,11,89,0],"fig":[0,1,9,0],"n":48,"held":false},{"pct":[0,4,96,0],"fig":[0,0,10,0],"n":159,"held":false},{"pct":[4,2,94,0],"fig":[0,0,10,0],"n":46,"held":false},{"pct":[0,25,75,0],"fig":[0,3,7,0],"n":39,"held":false},{"pct":[0,25,75,0],"fig":[0,3,7,0],"n":9,"held":true}]},{"name":"Anatolia","short":"Anatolia","x":612,"y":462,"rows":[{"pct":[0,100,0,0],"fig":[0,10,0,0],"n":77,"held":false},{"pct":[0,100,0,0],"fig":[0,10,0,0],"n":63,"held":false},{"pct":[0,100,0,0],"fig":[0,10,0,0],"n":16,"held":false},{"pct":[0,100,0,0],"fig":[0,10,0,0],"n":0,"held":true},{"pct":[0,100,0,0],"fig":[0,10,0,0],"n":1,"held":true},{"pct":[0,100,0,0],"fig":[0,10,0,0],"n":3,"held":true},{"pct":[1,74,0,25],"fig":[0,7,0,3],"n":21,"held":false},{"pct":[0,72,0,28],"fig":[0,7,0,3],"n":34,"held":false},{"pct":[0,67,0,33],"fig":[0,7,0,3],"n":18,"held":false},{"pct":[0,74,0,26],"fig":[0,7,0,3],"n":13,"held":false},{"pct":[0,66,0,34],"fig":[0,7,0,3],"n":42,"held":false},{"pct":[0,63,0,37],"fig":[0,6,0,4],"n":5,"held":false}]}],"mask":{"w":200,"h":132,"b64":"AAAAAAAAAAAAAAA//////gg//////////wAAAAAAAAAAAAAAf/////8P//////////8AAAAAAAAAAAAAAP//wf//j///////////AAAAAAAAAAAAAAD//4H//4H//////////wAAAAAAAAAAAAAA//+A///h//////////8AAAAAAAAAAAAAA///Af//////////////AAAAAAAAAAAAAAP//wP//////////////wAAAAAAAAAAAAAH//+D//////////////8AAAAAAAAAAAAAD///B///////////////AAAAAAAAAAAAABv//w///////////////wAAAAAAAAAAAAD///4P//////////////8AAAAAAAAAAAAA///8H///////////////AAAAAAAAAAAAB///+D///////////////wAAAAAAAAAAAAP//+B///////////////8AAAAAAAAAAAAf///gf///////////////AAAAAAAAAAAAf///wH///////////////wAAAAAAAAAAAP///4B///////////////8AAAAAAAAAAAB///+Af///////////////AAAAAAAAAAAA////gH///////////////wAAAAAAAAAgAP///4A///////////////8AAAAAAAAAAAD///+AP///////////////AAAAAAAAAAAA////gH///////////////wAAAAAAAAAAAf///4B///////////////8AAAAAAAAAAAD///+Af/B/////////////AAAAAAAEAAAB////4B/AD////////////wAAAAAACPAAAf///+IPAH////////////8AAAAAAAHwAAH////wAAD/////////////AAAAAAADwAAA////8AA5/////////////wAAAAAAD8AAAP/f//AA//////////////8AAAAAAA/wAAH/n//gAf//////////////AAAAAAAH/AAB/g//4Av//////////////wAAAAAAH/wAAPwP/4AB//////////////8AAAAAABf4AAB4D/8ADf//////////////AAAAAAAP8AAAAA//ABh//////////////wAAAAAAD+AAAAAP/wAAf/////////////8AAAAAABfAAAAAD/4AAH//////////////AAAAAA4XwAAAAIf+EBh//////////////wAAAAAfh+AAAAeH/hA8f/////////////8AAAABn8/wAAALh/4QPv//////////////AAAAAf/f8AAAB4P+AD///////////////wAAAAP/wfAAAB/D/gB///////////////8AAAAD/4HwAAAfg/wAf///////////////AAAAAf4T8AAAHwf4AD///////////////wAAAAP+AfgAAB4bwAA///////////////8AAAAD/gH4AAANu4AAP///////////////AAAAH/4B/AAADbmAAD///////////////wAAAB/8A/wAAAwQAAA///////////////8AAAAf/D/8AAAOMAAAP///////////////AAAAH/gf/AAADgAAIf///////////////wAAAAAAH/wAAA8DAfH///////////////8AAAAAAD/8AAAPjgP/////////////////AAAAAAH//wABn/8f/////////////////wAAAAAB//+AH///v/////////////////8AAAAAAD//gH//////////////////////AAAAAAAf/4D//////////////////////wAAAAAA7/8A//////////////////////8AAAAAAf/8Af//////////////////////AAAAAAf/+AP//////////////////////wAAAAAIj/4H//////////////////////8AAAAAAAAYH//////////////////////PAAAAAAAAAf/////////////////////8DwAAAAAAAAH/////////////////////+AcAAAAAAAAD//////////////////////gHAAAAAAAEA//////////////////////wBwAAAAAABj//////////////////////4AMAAAAADwe//////////////////////+APAAAAAA+H///////////////////////APwAAAAAP////////////////////////wD8AAAAAD////////////////////////4A/AAAAAAP///////////////////////8APwAAAAAA///////////////////////+AH8AAAAAAH///////////////////////gD/AAAAAAB///////////////////n///4AHwAAAAAAf//////////////////j///+AA8AAAAAAH//////////////////x////gAHAAAAAAB//////////////////x////4AAQAAAAAAP/////////////////4H////gAAAAAAAAB/////////////////4B////4AAAAAAAAAf////////////////8A/////AAAAAAAAAH///////////////n+AP////4AAAAAAAAB///////////////h/wD////+AAAAAAAAA///////////////4A8D/////wAAAADAAAP//////////////+Af+/////+AAAAP8AAH///////////////AP8D/////4AAAD/4AB///////////////gB+AD/////gAAAf/gAf//////////////4AHAAP////8AAAH/+AP//////8///////+ABgAA/////gAAD//8D//////4f///////gAAAAD////+gAA///x//////+G///////gAAAAAD////wAAf//////////wn//////4AAAAAAf///4AAH//////////4B//////+AAAAAAH///+AAB////////+P+Af//////gAAAAAA////wAAf/////+//A/gD//////4AAAAAAP///8AAP/////+B+AH8A//////+AAAAAAD////AAD//////APAB/gH//////AAAAAAB////wAB//////wAAAf+A//////gAAAAAA////4AA//////+AAAH/gD/////4AAAAAAf////AAP//////AAAA/8AP////+AAA+gB/////wAH//////wAAMP/AB/////AAB/9p/////+AD//////wAAHB/wAP////4AB/////////gA/////+AAABwP+AA/////AA/////////8AP/////AAAAYB/wAH////wAf/////////AB/////gAAACAP+AA////+AH/////////wAf////wAAAAAB/8AH///////////////8AP////wAAAAIAP/AB////w///////////AD////4AAAAfAAf4Af///4P//////////wA////+AAAAHwAH/wH//g8H//////////8Af////gDgAA8AAf+B//gCP///////////AB////4AYAAOAAD/wf+4B////////////wAA////CAAAHgAAfuH/kAf///////////8AAP///AAAAB4AADww/4AH////////////AAB///gAAAAeAAAcAH/ABf///////////wAAf//wAAAAHgAAHAB/4AX///////////8AAH//gAAAAAgAAA4AP/AE////////////AABwPwAAAAAAAAAPAB/gAP///////////wAAAAIAAAAAAAAADgAP6AL///////////8AAGAAAAAAAAAAAAwAD/4D////////////AADgAAAAAAAAAAAYAAc8AP////7//////wAA8AAAAAAAAACgeAAD3gB////t//////8AAfAAAAAAAAAA/9AAB/IAf///wf//////AAP/AAP//AAAAH+AAAPwAD///4H//////wAH/+B///7+DwAfgAAB4AAv+D8B//////8AD//5//////8gD4AAAeAACPgMAf//////A///////////4AOAAAFwAABwAAD//////w///////////8ABAAAAUAAIAAAA//////8f//////////+AAAAAAAAACAADgP//////P///////////gAAAAAAAAAAAB4B//////3///////////4AAAAAAAAAAAA8A///////////////////AAAAAAAAAAAAGAP//////////////////wAAAAAAD+AAAAAD//////////////////8AAAAAAAHwAAAAA//////////////////+AAAAAAAAAAAAAAP//////"}},"traits":{"labels":["Before 7000 BCE","7000–6500 BCE","6500–6000 BCE","6000–5500 BCE","5500–5000 BCE","5000–4500 BCE","4500–4000 BCE","4000–3500 BCE","3500–3000 BCE","3000–2500 BCE","2500–2000 BCE","2000–1500 BCE","1500–1000 BCE","1000–500 BCE","500 BCE–1 CE","1–500 CE","500–1000 CE","1000–1500 CE","After 1500 CE"],"freq":[[[0.203,59],[0.122,90],[0.386,88],[0.023,88]],[[0.438,16],[0.1,20],[0.524,21],[0.0,22]],[[0.65,40],[0.267,45],[0.383,47],[0.0,43]],[[0.794,68],[0.218,101],[0.43,86],[0.0,94]],[[0.913,287],[0.343,373],[0.36,356],[0.0,370]],[[0.951,205],[0.399,243],[0.431,239],[0.0,240]],[[0.952,207],[0.439,264],[0.38,250],[0.004,258]],[[0.964,196],[0.331,245],[0.483,236],[0.0,244]],[[0.93,213],[0.385,252],[0.35,237],[0.0,243]],[[0.975,324],[0.404,438],[0.327,416],[0.012,426]],[[0.997,313],[0.601,481],[0.403,437],[0.022,456]],[[0.98,252],[0.589,372],[0.41,339],[0.043,352]],[[0.994,181],[0.657,233],[0.41,217],[0.068,237]],[[1.0,258],[0.752,331],[0.444,322],[0.133,316]],[[0.995,440],[0.821,571],[0.483,574],[0.264,565]],[[0.99,504],[0.846,520],[0.618,523],[0.294,494]],[[0.913,1093],[0.741,1719],[0.503,1601],[0.265,1703]],[[0.97,559],[0.911,607],[0.647,572],[0.462,586]],[[0.99,97],[0.967,123],[0.682,107],[0.602,108]]]}}</script>
+<script>
+/* DATA (script above), all calculated from the Allen Ancient DNA Resource v66.p1:
+   E.labels = 14 time periods. E.regions[] = { name, short, x, y (where its crowd sits on the map),
+     rows[period] = { pct: [hunter-gatherer, farmer, steppe, other] estimated percentages,
+                      fig: the same as counts out of 10, n: people tested, held: true if carried forward } }.
+   E.mask = a coarse land/sea grid, used only to decide when a traveling figure gets a boat.
+   T.labels / T.freq = the gene-variant table for the bars (19 periods; SLC24A5, SLC45A2, HERC2, LCT). */
+const RAW = JSON.parse(document.getElementById("data").textContent);
+const E = RAW.europe, D = RAW.traits;
+const $ = s => document.querySelector(s);
+const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+const NS = "http://www.w3.org/2000/svg";
+const fmt = n => n.toLocaleString("en-US");
+const pct = v => Math.round(v * 100) + "%";
+
+/* ---------- prediction ---------- */
+const GUESS = ["about 100 years", "about 500 years", "about 2,500 years", "about 5,000 years"];
+let guess = null;
+const choices = [...document.querySelectorAll("#predChoices button")];
+choices.forEach(b => b.addEventListener("click", () => {
+  guess = +b.dataset.i;
+  choices.forEach(c => c.setAttribute("aria-pressed", c === b ? "true" : "false"));
+  $("#go").disabled = false;
+}));
+function reveal(scroll) {
+  document.querySelectorAll(".after").forEach(el => el.classList.remove("hidden"));
+  choices.forEach(c => { c.disabled = true; });
+  $("#predRow").classList.add("hidden");
+  if (scroll) $("#map").scrollIntoView({ behavior: reduce.matches ? "auto" : "smooth", block: "start" });
+}
+$("#go").addEventListener("click", () => reveal(true));
+$("#skip").addEventListener("click", () => { guess = null; choices.forEach(c => c.setAttribute("aria-pressed", "false")); reveal(true); });
+
+/* ---------- map ---------- */
+const KIND = [
+  { name: "Hunter-gatherer DNA", css: "--w0", body: '<path d="M0,-3 L6.3,9 H-6.3 Z"/>',
+    prop: '<path class="prop" d="M3.2,10 L8.6,-13 M6.2,-1.8 L3.8,1.2"/><path class="propf" d="M0,-4.2 L1.9,0.6 L0,-0.4 L-1.9,0.6 Z" transform="translate(8.6,-13) rotate(13.2)"/>', boat: [-10, 11] },  // spear
+  { name: "Early-farmer DNA (from Anatolia)", css: "--w1", body: '<rect x="-5.4" y="-2.6" width="10.8" height="11.6" rx="1.8"/>',
+    prop: '<g transform="translate(7.8,0) rotate(8)"><path class="wheat-s" d="M0,10 L0,-15"/><g class="wheat"><ellipse cx="-1.55" cy="-7.2" rx="1.15" ry="2.1" transform="rotate(-32 -1.55 -7.2)"/><ellipse cx="1.55" cy="-7.2" rx="1.15" ry="2.1" transform="rotate(32 1.55 -7.2)"/><ellipse cx="-1.55" cy="-10.2" rx="1.15" ry="2.1" transform="rotate(-32 -1.55 -10.2)"/><ellipse cx="1.55" cy="-10.2" rx="1.15" ry="2.1" transform="rotate(32 1.55 -10.2)"/><ellipse cx="-1.55" cy="-13.2" rx="1.15" ry="2.1" transform="rotate(-32 -1.55 -13.2)"/><ellipse cx="1.55" cy="-13.2" rx="1.15" ry="2.1" transform="rotate(32 1.55 -13.2)"/><ellipse cx="0" cy="-16" rx="1.1" ry="2.2"/></g></g><path class="prop" d="M4.6,1.4 L7.2,0.6"/>', boat: [-9, 12] },  // a stalk of wheat
+  { name: "Steppe-herder DNA", css: "--w2", body: '<circle cx="0" cy="3.4" r="6"/>',
+    prop: '<path class="prop" d="M5,9.5 L7.5,-12 Q7.8,-15.5 10.6,-15.2 Q12.6,-14.6 12,-12.4"/><g transform="translate(17,4)"><path class="propf" d="M-6,-3.5 Q-6,-6 -3,-6 H4 Q6,-6 6.4,-3.8 L6.5,1 H-6 Z M6.2,-6.2 Q9.6,-7.2 10.2,-4 L9.4,-1.4 Q7.6,-1 6.4,-2.6 Z"/><path class="prop" d="M-4.6,1 V5.5 M-2,1 V5.5 M2.4,1 V5.5 M5,1 V5.5 M7.4,-6.6 Q6.8,-9.2 5,-9.6 M9.2,-6.8 Q10.4,-9.2 12.2,-9.2"/></g>', boat: [-9, 30] },  // a herding crook and a cow
+  { name: "Other DNA (from farther east)", css: null, body: '<path d="M0,-2.8 L6,3.3 L0,9.4 L-6,3.3 Z"/>', prop: "", boat: [-9, 9] }
+];
+const WORD = ["hunter-gatherer", "farmer", "steppe", "other"];
+const HEAD = '<circle cx="0" cy="-7" r="3.3"/>';
+// once newcomers arrive they are drawn as tiles (ancestry, not people); each kind has its own mark as well as its own color
+const MARK = [
+  '<path class="mark" d="M0,-5.2 L5.4,4.2 H-5.4 Z"/>',
+  '<rect class="mark" x="-4.4" y="-4.4" width="8.8" height="8.8" rx="1"/>',
+  '<circle class="mark" cx="0" cy="0" r="4.8"/>',
+  '<path class="mark" d="M0,-5.6 L5.6,0 L0,5.6 L-5.6,0 Z"/>'
+];
+const TS = 1.15;
+function tile(k, x, y, sc) {
+  const g = document.createElementNS(NS, "g");
+  g.setAttribute("class", KIND[k].css ? "tile" : "tile other");
+  g.setAttribute("transform", `translate(${x},${y}) scale(${sc ?? TS})`);
+  g.innerHTML = `<rect x="-9.5" y="-9.5" width="19" height="19" rx="3.5"${KIND[k].css ? ` fill="var(${KIND[k].css})"` : ""}/>${MARK[k]}`;
+  return g;
+}
+const STORY = [
+  "For thousands of years, Europe is home to hunter-gatherers. The people whose descendants will bring farming to Europe live in Anatolia (today’s Turkey).",
+  "Farmers cross into the Balkans and begin mixing with the hunter-gatherers there.",
+  "Farmer ancestry spreads two ways: through the Balkans into central Europe, and along the Mediterranean coast.",
+  "Farmers reach France and Iberia. Far to the east, on the steppe (the grasslands of modern-day Ukraine and southern Russia), hunter-gatherers are mixing with people from the Caucasus region. A new ancestry is taking shape.",
+  "Farmers and hunter-gatherers keep mixing. Britain and Scandinavia are still hunter-gatherer country.",
+  "Farmers and hunter-gatherers keep mixing. Britain and Scandinavia are still hunter-gatherer country.",
+  "Farming finally reaches Britain and Scandinavia, about 2,500 years after it reached the Balkans.",
+  "On the steppe, herders known as the Yamnaya are on the move. Their ancestry starts to show up in the Balkans.",
+  "Steppe ancestry sweeps into the Balkans, central Europe, and Scandinavia.",
+  "Steppe ancestry reaches Britain, France, and Iberia. In Britain, about half of all ancestry now traces back to the steppe.",
+  "Steppe ancestry reaches Italy. Nearly everyone in Europe is now a mix of all three groups.",
+  "The mix is in place. Most Europeans today still carry ancestry from all three groups."
+];
+const NP = E.labels.length, NR = E.regions.length;
+$("#time").max = NP - 1;
+const HOME = { 1: E.regions.findIndex(r => r.short === "Anatolia"), 2: E.regions.findIndex(r => r.short === "Steppe") };
+// fixed arrangement of each region's 10 figures in every period, built by applying each change in turn
+function rng(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const R = rng(5);
+const LAYOUT = E.regions.map(reg => {
+  const out = []; let cur = [];
+  reg.rows[0].fig.forEach((c, k) => { for (let i = 0; i < c; i++) cur.push(k); });
+  out.push(cur);
+  for (let p = 1; p < NP; p++) {
+    const want = reg.rows[p].fig, next = cur.slice(), have = [0, 0, 0, 0];
+    cur.forEach(k => have[k]++);
+    const free = [];
+    for (let k = 0; k < 4; k++) {
+      let drop = have[k] - want[k];
+      const cells = next.map((v, i) => v === k ? i : -1).filter(i => i >= 0);
+      while (drop-- > 0) free.push(cells.splice(Math.floor(R() * cells.length), 1)[0]);
+    }
+    for (let k = 0; k < 4; k++) for (let add = want[k] - have[k]; add > 0; add--) next[free.splice(Math.floor(R() * free.length), 1)[0]] = k;
+    out.push(next); cur = next;
+  }
+  return out;
+});
+const count = (r, p, k) => LAYOUT[r][p].filter(v => v === k).length;
+const cellXY = (r, i) => ({ x: E.regions[r].x - 52 + 26 * (i % 5), y: E.regions[r].y - 12 + 26 * Math.floor(i / 5) });
+function sourceOf(r, k, p) {
+  // where newcomers of kind k set out from: the nearest region that already had 3 or more of them
+  if (k === 0 || (k === 2 && r === HOME[2])) return null;          // local: appears in place
+  if (k === 3) return { x: 815, y: E.regions[r].y - 60 };          // from off the map to the east
+  let best = null, bd = 1e9;
+  for (let s = 0; s < NR; s++) {
+    if (s === r || count(s, p - 1, k) < 3) continue;
+    const d = Math.hypot(E.regions[s].x - E.regions[r].x, E.regions[s].y - E.regions[r].y);
+    if (d < bd) { bd = d; best = s; }
+  }
+  if (best === null) best = HOME[k];
+  return best === r ? null : { x: E.regions[best].x, y: E.regions[best].y };
+}
+// land/sea grid
+const maskBytes = Uint8Array.from(atob(E.mask.b64), c => c.charCodeAt(0));
+function isLand(x, y) {
+  const mx = Math.floor(x / 800 * E.mask.w), my = Math.floor(y / 525 * E.mask.h);
+  if (mx < 0 || my < 0 || mx >= E.mask.w || my >= E.mask.h) return true;
+  const i = my * E.mask.w + mx; return (maskBytes[i >> 3] >> (7 - (i & 7))) & 1;
+}
+function fig(k, x, y, boat) {
+  const g = document.createElementNS(NS, "g");
+  g.setAttribute("transform", `translate(${x},${y}) scale(1.3)`);
+  const [b0, b1] = KIND[k].boat, mid = (b0 + b1) / 2;
+  g.innerHTML = (boat ? `<path class="boat" d="M${b0},9.5 Q${mid},16 ${b1},9.5 Z" style="fill:var(--boat);stroke:none"/>` : "") +
+    `<g ${KIND[k].css ? `fill="var(${KIND[k].css})"` : 'class="other"'}>${HEAD}${KIND[k].body}</g>${KIND[k].prop}`;
+  return g;
+}
+$("#legend").innerHTML = KIND.map((k, i) => `<li><svg viewBox="-11 -11 22 22" aria-hidden="true"><g class="${k.css ? "tile" : "tile other"}"><rect x="-9.5" y="-9.5" width="19" height="19" rx="3.5"${k.css ? ` fill="var(${k.css})"` : ""}/>${MARK[i]}</g></svg>${k.name}</li>`).join("");
+const plateEls = E.regions.map((reg, r) => {
+  const g = document.createElementNS(NS, "g");
+  g.setAttribute("class", "plate"); g.setAttribute("tabindex", "0"); g.setAttribute("role", "button");
+  g.innerHTML = `<rect class="pbg" x="${reg.x - 69}" y="${reg.y - 32}" width="138" height="66" rx="9"/><text class="plabel" x="${reg.x}" y="${reg.y - 40}" text-anchor="middle">${reg.short}</text><g class="crowd"></g>`;
+  g.addEventListener("click", () => select(r));
+  g.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); select(r); } });
+  $("#plates").appendChild(g);
+  return g;
+});
+const state = { p: 0, sel: null, token: 0, timer: null };
+const mixText = (reg, p) => reg.rows[p].pct.map((v, k) => v >= 1 ? `${v}% ${WORD[k]}` : null).filter(Boolean).join(", ");
+const mixDNA = (reg, p) => reg.rows[p].pct.map((v, k) => v >= 1 ? `${v}% ${WORD[k]} DNA` : null).filter(Boolean).join(", ");
+function drawCrowds(p) {
+  $("#movers").textContent = "";
+  E.regions.forEach((reg, r) => {
+    const c = plateEls[r].querySelector(".crowd"); c.textContent = "";
+    LAYOUT[r][p].forEach((k, i) => { const q = cellXY(r, i); c.appendChild(tile(k, q.x, q.y)); });
+  });
+}
+// why a region shows a dashed outline: too few people tested in this period
+function heldNote(reg, p) {
+  const row = reg.rows[p];
+  if (!row.held) return `DNA from ${fmt(row.n)} people.`;
+  const few = row.n === 0 ? "No one from this period has been tested" : row.n === 1 ? "Only 1 person from this period has been tested" : `Only ${row.n} people from this period have been tested`;
+  if (row.pooled && row.pooled === row.n) return `${few}, so this estimate is less certain than most.`;
+  if (row.pooled) {
+    return `${few}, so this combines all ${row.pooled} people tested from before ${E.labels[reg.rows.findIndex(x => !("pooled" in x))].split("–")[0]} BCE.`;
+  }
+  let last = p; while (last > 0 && reg.rows[last].held) last--;
+  const firstStart = () => E.labels[reg.rows.findIndex(x => !("pooled" in x))].split("–")[0];
+  const keep = reg.rows[last].pooled
+    ? `the map keeps showing the estimate from the ${reg.rows[last].pooled} people tested from before ${firstStart()} BCE`
+    : `the map keeps showing the mix from ${E.labels[last].replace("Before", "before")}, the most recent period with enough DNA for an estimate`;
+  if (row.n >= 5) return `The DNA from the ${row.n} people tested from this period doesn’t give a clear enough estimate, so ${keep}.`;
+  return `${few}, so ${keep}.`;
+}
+function select(r) { state.sel = r; drawText(); }
+function drawText() {
+  const p = state.p;
+  $("#nowLabel").textContent = E.labels[p];
+  $("#time").value = p; $("#time").setAttribute("aria-valuetext", E.labels[p]);
+  $("#story").textContent = STORY[p];
+  $("#back").disabled = p === 0; $("#nextBtn").disabled = p === NP - 1;
+  E.regions.forEach((reg, r) => {
+    const row = reg.rows[p], f = LAYOUT[r][p];
+    plateEls[r].classList.toggle("held", row.held); plateEls[r].classList.toggle("sel", state.sel === r);
+    plateEls[r].setAttribute("aria-label", `${reg.name}, ${E.labels[p]}: about ${mixDNA(reg, p)}.`);
+  });
+  if (state.sel === null) $("#detail").textContent = "Select a region on the map to see its numbers.";
+  else {
+    const reg = E.regions[state.sel], row = reg.rows[p];
+    $("#detail").innerHTML = `<strong>${reg.name}, ${E.labels[p]}:</strong> about ${mixDNA(reg, p)}. ` + heldNote(reg, p);
+  }
+  $("#regTable").innerHTML = `<thead><tr><th scope="col">Region</th><th scope="col">Hunter-gatherer DNA</th><th scope="col">Farmer DNA</th><th scope="col">Steppe DNA</th><th scope="col">Other DNA</th><th scope="col">People tested</th></tr></thead><tbody>` +
+    E.regions.map(reg => { const row = reg.rows[p]; return `<tr><th scope="row">${reg.name}</th>${row.pct.map(v => `<td>${v}%</td>`).join("")}<td>${fmt(row.n)}${row.held ? " (not enough DNA to update the map)" : ""}</td></tr>`; }).join("") + `</tbody>`;
+  if (p >= E.labels.indexOf("4000–3500 BCE") && $("#verdict").classList.contains("hidden")) {
+    const lead = guess === null ? "" : (guess === 2 ? "You got it. " : `You guessed ${GUESS[guess]}. `);
+    $("#verdict").innerHTML = `<p class="big">${lead}It took about 2,500 years.</p><p>That’s roughly a hundred generations of people moving a little farther, settling down, and mixing with the people already there.</p>`;
+    $("#verdict").classList.remove("hidden");
+  }
+}
+function animate(p) {
+  drawCrowds(p - 1);
+  const token = state.token, movers = [];
+  E.regions.forEach((reg, r) => {
+    const olds = [...plateEls[r].querySelector(".crowd").children];
+    LAYOUT[r][p].forEach((k, i) => {
+      if (LAYOUT[r][p - 1][i] === k) return;
+      const t = cellXY(r, i), src = sourceOf(r, k, p);
+      const s = src ? { x: src.x + (Math.random() - .5) * 90, y: src.y + (Math.random() - .5) * 40 } : t;
+      const nt = tile(k, t.x, t.y, src ? TS : 0); nt.style.opacity = 0; $("#movers").appendChild(nt);
+      const g = src ? fig(k, s.x, s.y, true) : nt; g.style.opacity = 0; if (src) $("#movers").appendChild(g);
+      const dist = Math.hypot(t.x - s.x, t.y - s.y);
+      movers.push({ g, nt, boat: g.querySelector(".boat"), dir: t.x < s.x ? -1 : 1, old: olds[i], s, t, local: !src, dur: src ? 800 + dist * 2.4 : 700, delay: Math.random() * (src ? 900 : 500) });
+    });
+  });
+  const t0 = performance.now();
+  function frame(now) {
+    if (token !== state.token) return;
+    const el = now - t0; let done = true;
+    for (const m of movers) {
+      const k = Math.max(0, Math.min(1, (el - m.delay) / m.dur));
+      if (k < 1) done = false;
+      const e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+      const x = m.s.x + (m.t.x - m.s.x) * e, y = m.s.y + (m.t.y - m.s.y) * e;
+      if (m.local) {
+        m.g.setAttribute("transform", `translate(${x},${y}) scale(${(TS * e).toFixed(3)})`); m.g.style.opacity = e;
+        m.old.style.opacity = 1 - e;
+      } else {
+        const sea = !isLand(x, y), bob = sea ? Math.sin(el / 130 + m.delay) * 1.6 : -Math.abs(Math.sin(el / 95 + m.delay)) * 1.8;
+        const sway = sea || k >= 1 ? 0 : Math.sin(el / 95 + m.delay) * 5;   // a little waddle on land
+        m.g.setAttribute("transform", `translate(${x.toFixed(1)},${(y + (k < 1 ? bob : 0)).toFixed(1)}) rotate(${sway.toFixed(1)}) scale(${1.3 * m.dir},1.3)`);
+        const land = Math.max(0, Math.min(1, (k - .82) / .18));      // the last stretch: the person becomes a tile
+        m.g.style.opacity = Math.min(1, k * 10) * (1 - land);
+        m.nt.style.opacity = land;
+        m.boat.style.opacity = sea && k < .8 ? 1 : 0;
+        m.old.style.opacity = 1 - land;
+      }
+    }
+    if (done) drawCrowds(p); else requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+}
+// Before 6500 BCE: a few hunter-gatherers stroll near their own regions. They aren't migrating; they show
+// that Europe was already home to people. They fade out once the clock starts.
+// spots checked to be on land, clear of the region boxes, with room to pace (amp = how far each one walks)
+const WANDER = [
+  { x: 191, y: 119, amp: 8, ph: 1.50, sp: 1857 },
+  { x: 222, y: 262, amp: 11, ph: 0.82, sp: 1918 },
+  { x: 97, y: 350, amp: 10, ph: 2.99, sp: 1894 },
+  { x: 330, y: 325, amp: 11, ph: 0.41, sp: 1313 },
+  { x: 275, y: 236, amp: 11, ph: 5.73, sp: 1780 },
+  { x: 465, y: 240, amp: 11, ph: 1.63, sp: 1539 },
+  { x: 294, y: 68, amp: 6, ph: 1.21, sp: 2034 },
+  { x: 500, y: 40, amp: 11, ph: 2.96, sp: 2156 },
+  { x: 422, y: 425, amp: 10, ph: 3.46, sp: 1706 },
+  { x: 515, y: 282, amp: 11, ph: 4.03, sp: 1454 },
+  { x: 668, y: 312, amp: 11, ph: 1.46, sp: 1455 },
+  { x: 548, y: 178, amp: 11, ph: 5.47, sp: 1835 }
+];
+let wanderRAF = 0, wanderFade = 0;
+// on small screens the region names are drawn larger; hide anyone who would walk across a name.
+// (Names have no size while the map is still hidden, so this runs again when it appears or the window resizes.)
+function hideCrossers(figs) {
+  const labels = [...document.querySelectorAll("#plates .plabel")].map(l => l.getBBox());
+  if (!labels.length || !labels[0].width) return false;
+  WANDER.forEach((w, i) => {
+    const hit = labels.some(L => w.x + w.amp + 9 > L.x && w.x - w.amp - 9 < L.x + L.width && w.y + 12 > L.y + 5 && w.y - 18 < L.y + L.height - 3);
+    figs[i].style.display = hit ? "none" : "";
+  });
+  return true;
+}
+let wanderChecked = false;
+addEventListener("resize", () => { wanderChecked = false; });
+function startWander() {
+  const g = $("#wanderers"); clearTimeout(wanderFade); cancelAnimationFrame(wanderRAF);
+  g.textContent = ""; g.style.opacity = 1;
+  const figs = WANDER.map(w => { const f = fig(0, w.x, w.y, false); g.appendChild(f); return f; });
+  hideCrossers(figs);
+  if (reduce.matches) return;                                   // stand still when motion is reduced
+  wanderChecked = false;
+  const step = now => {
+    if (!wanderChecked) wanderChecked = hideCrossers(figs);
+    WANDER.forEach((w, i) => {
+      const s = Math.sin(now / w.sp + w.ph), c = Math.cos(now / w.sp + w.ph);
+      const x = w.x + w.amp * s, moving = Math.abs(c) > .15;
+      const bob = moving ? -Math.abs(Math.sin(now / 95 + w.ph)) * 1.6 : 0, sway = moving ? Math.sin(now / 95 + w.ph) * 5 : 0;
+      figs[i].setAttribute("transform", `translate(${x.toFixed(1)},${(w.y + bob).toFixed(1)}) rotate(${sway.toFixed(1)}) scale(${c < 0 ? -1.3 : 1.3},1.3)`);
+    });
+    wanderRAF = requestAnimationFrame(step);
+  };
+  wanderRAF = requestAnimationFrame(step);
+}
+function stopWander() {
+  const g = $("#wanderers"); if (!g.childElementCount) return;
+  g.style.opacity = 0;
+  wanderFade = setTimeout(() => { cancelAnimationFrame(wanderRAF); g.textContent = ""; }, 600);
+}
+function setPeriod(p, play) {
+  if (p === 0) { if (state.p !== 0 || !$("#wanderers").childElementCount) startWander(); } else stopWander();
+  const changed = p !== state.p; state.p = p; state.token++;
+  drawText();
+  if (play && changed && p > 0 && !reduce.matches) animate(p); else drawCrowds(p);
+}
+$("#nextBtn").addEventListener("click", () => { setPeriod(Math.min(NP - 1, state.p + 1), true); });
+$("#back").addEventListener("click", () => { setPeriod(Math.max(0, state.p - 1), false); });
+$("#time").addEventListener("input", e => { setPeriod(+e.target.value, false); });
+
+setPeriod(0, false);
+
+/* ---------- which came first? ---------- */
+const ERAS = ["Before farming", "With the first farmers", "Thousands of years later"];
+const ITEMS = [
+  { label: "The gene variant most linked to blue eyes", ans: 0,
+    why: "It shows up in about 4 of every 10 DNA samples from before 7000 BCE. Cheddar Man, a hunter-gatherer buried in southwest England about 10,000 years ago, likely had blue or green eyes, along with dark skin." },
+  { label: "The main gene variant linked to lighter skin", ans: 1,
+    why: "It was in about 2 of every 10 samples before 7000 BCE and 9 of 10 by 5000 BCE. Farmers whose ancestors came from Anatolia (today’s Turkey) brought it." },
+  { label: "Using milk from animals", ans: 1,
+    why: "The first farmers brought dairy animals. In Britain, people used milk from the start of farming, about 4000 BCE." },
+  { label: "Adults being able to digest milk", ans: 2,
+    why: "The variant was in fewer than 1 of every 20 samples until about 1500 BCE. In Britain, it reached about half by the Iron Age (about 800 BCE to 43 CE), more than 3,000 years after people there started using milk." }
+];
+$("#sorts").innerHTML = ITEMS.map((it, q) => `<fieldset><legend>${it.label}</legend><div class="seg">${ERAS.map((e, i) => `<label><input type="radio" name="q${q}" value="${i}"><span>${e}</span></label>`).join("")}</div><p class="fb hidden" id="fb${q}"></p></fieldset>`).join("");
+const radios = [...document.querySelectorAll("#sorts input")];
+const picked = q => { const r = document.querySelector(`#sorts input[name="q${q}"]:checked`); return r ? +r.value : null; };
+radios.forEach(r => r.addEventListener("change", () => { $("#check").disabled = ITEMS.some((_, q) => picked(q) === null); }));
+function showAnswers(scored) {
+  let right = 0;
+  ITEMS.forEach((it, q) => {
+    const p = picked(q); if (p === it.ans) right++;
+    document.querySelectorAll(`#sorts input[name="q${q}"]`).forEach(r => { r.disabled = true; if (+r.value === it.ans) r.parentElement.classList.add("right"); });
+    const lead = !scored || p === null ? "" : (p === it.ans ? "<strong>✓ Right.</strong> " : "<strong>✗ Not quite.</strong> ");
+    $("#fb" + q).innerHTML = `${lead}<strong>${ERAS[it.ans]}.</strong> ${it.why}`;
+    $("#fb" + q).classList.remove("hidden");
+  });
+  if (scored) { $("#score").textContent = `You placed ${right} of ${ITEMS.length}.`; $("#score").classList.remove("hidden"); }
+  $("#check").classList.add("hidden"); $("#skipSort").classList.add("hidden");
+  $("#race").classList.remove("hidden");
+}
+$("#check").addEventListener("click", () => showAnswers(true));
+$("#skipSort").addEventListener("click", () => showAnswers(false));
+
+/* ---------- bars ---------- */
+const VARS = [
+  { k: 2, label: "Blue-eye variant" },
+  { k: 0, label: "Main light-skin variant" },
+  { k: 1, label: "A second light-skin variant" },
+  { k: 3, label: "Milk-digestion variant" }
+];
+const race = { p: 0, timer: null };
+$("#bars").innerHTML = VARS.map((v, i) => `<div class="bar-row"><span class="bl">${v.label}</span><span class="bv" id="bv${i}"></span><span class="bt" aria-hidden="true"><span class="bf" id="bf${i}"></span></span></div>`).join("");
+function drawBars() {
+  const p = race.p, row = D.freq[p];
+  $("#period").value = p; $("#period").setAttribute("aria-valuetext", D.labels[p]);
+  $("#barNow").textContent = D.labels[p];
+  $("#barPrev").disabled = p === 0; $("#barNext").disabled = p === D.labels.length - 1;
+  VARS.forEach((v, i) => { $("#bv" + i).textContent = pct(row[v.k][0]); $("#bf" + i).style.width = (row[v.k][0] * 100).toFixed(1) + "%"; });
+  $("#tested").textContent = `${D.labels[p]}: DNA from up to ${fmt(Math.max(...row.map(c => c[1])))} people.`;
+}
+function stopBars() { if (race.timer) { clearInterval(race.timer); race.timer = null; $("#barPlay").textContent = "Play"; $("#barPlay").setAttribute("aria-pressed", "false"); } }
+$("#period").addEventListener("input", e => { stopBars(); race.p = +e.target.value; drawBars(); });
+$("#barPrev").addEventListener("click", () => { stopBars(); race.p = Math.max(0, race.p - 1); drawBars(); });
+$("#barNext").addEventListener("click", () => { stopBars(); race.p = Math.min(D.labels.length - 1, race.p + 1); drawBars(); });
+$("#barPlay").addEventListener("click", () => {
+  if (race.timer) { stopBars(); return; }
+  if (race.p === D.labels.length - 1) race.p = 0;
+  $("#barPlay").textContent = "Pause"; $("#barPlay").setAttribute("aria-pressed", "true");
+  drawBars();
+  race.timer = setInterval(() => { if (race.p >= D.labels.length - 1) { stopBars(); return; } race.p++; drawBars(); }, 900);
+});
+drawBars();
+$("#allTable").innerHTML = `<thead><tr><th scope="col">Period</th>${VARS.map(v => `<th scope="col">${v.label}</th>`).join("")}</tr></thead><tbody>` +
+  D.labels.map((l, p) => `<tr><th scope="row">${l}</th>${VARS.map(v => `<td>${pct(D.freq[p][v.k][0])} <span class="n">(${fmt(D.freq[p][v.k][1])})</span></td>`).join("")}</tr>`).join("") + `</tbody>`;
+
+
+if (location.hash === "#map") reveal(true);
+</script>
+</body>
+</html>
