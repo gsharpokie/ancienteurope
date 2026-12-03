@@ -242,7 +242,7 @@ input[type=range].time { width: 100%; accent-color: var(--ink); height: 1.6rem; 
       </svg>
     </div>
     <div class="row controls">
-      <button type="button" class="step" id="back">← Back</button>
+      <button type="button" class="step" id="back">← Previous 500 years</button>
       <button type="button" class="primary" id="nextBtn">Next 500 years →</button>
     </div>
     <label class="vh" for="time">Time period</label>
@@ -268,14 +268,14 @@ input[type=range].time { width: 100%; accent-color: var(--ink); height: 1.6rem; 
 
   <section class="card hidden" id="race" aria-labelledby="raceHead">
     <h2 id="raceHead">Watch them spread</h2>
-    <p class="sub">Each bar shows the share of people tested across Europe whose DNA carried that variant. Press Play or drag the slider to pick a time period.</p>
+    <p class="sub">Each bar shows the share of people tested across Europe whose DNA carried that variant. Press “Play the timeline” or drag the slider to pick a time period.</p>
     <div class="slider">
       <label for="period">Time period: <span class="now" id="barNow"></span></label>
       <input type="range" id="period" min="0" max="18" step="1" value="0">
       <div class="row">
-        <button type="button" class="step" id="barPlay" aria-pressed="false">Play</button>
-        <button type="button" class="step" id="barPrev">← Earlier</button>
-        <button type="button" class="step" id="barNext">Later →</button>
+        <button type="button" class="step" id="barPlay">Play the timeline</button>
+        <button type="button" class="step" id="barPrev">← Earlier period</button>
+        <button type="button" class="step" id="barNext">Later period →</button>
       </div>
     </div>
     <div class="bars" id="bars"></div>
@@ -347,7 +347,7 @@ input[type=range].time { width: 100%; accent-color: var(--ink); height: 1.6rem; 
       <li>Text meets WCAG AA color contrast standards in both light and dark mode.</li>
       <li>The page fits narrow phone screens without sideways scrolling.</li>
     </ul>
-    <p>I checked it in November 2026 with automated accessibility testing (axe-core) plus keyboard and small-screen checks. It hasn’t yet been tested by people who use screen readers every day, so there may be problems I haven’t caught. If something doesn’t work for you, please <a href="https://github.com/gsharpokie/ancienteurope/issues/new">let me know</a> (needs a free GitHub account).</p>
+    <p>I checked it in November 2026 with automated accessibility testing (axe-core) plus keyboard and small-screen checks. It hasn’t yet been tested by people who use screen readers every day, so there may be problems I haven’t caught. If something doesn’t work for you, please <a href="https://github.com/gsharpokie/ancienteurope/issues/new">report the problem on GitHub</a> (needs a free GitHub account).</p>
   </details>
 
   </main>
@@ -703,14 +703,14 @@ function drawBars() {
   VARS.forEach((v, i) => { $("#bv" + i).textContent = pct(row[v.k][0]); $("#bf" + i).style.width = (row[v.k][0] * 100).toFixed(1) + "%"; });
   $("#tested").textContent = `${D.labels[p]}: DNA from up to ${fmt(Math.max(...row.map(c => c[1])))} people.`;
 }
-function stopBars() { if (race.timer) { clearInterval(race.timer); race.timer = null; $("#barPlay").textContent = "Play"; $("#barPlay").setAttribute("aria-pressed", "false"); } }
+function stopBars() { if (race.timer) { clearInterval(race.timer); race.timer = null; $("#barPlay").textContent = "Play the timeline"; } }
 $("#period").addEventListener("input", e => { stopBars(); race.p = +e.target.value; drawBars(); });
 $("#barPrev").addEventListener("click", () => { stopBars(); race.p = Math.max(0, race.p - 1); drawBars(); });
 $("#barNext").addEventListener("click", () => { stopBars(); race.p = Math.min(D.labels.length - 1, race.p + 1); drawBars(); });
 $("#barPlay").addEventListener("click", () => {
   if (race.timer) { stopBars(); return; }
   if (race.p === D.labels.length - 1) race.p = 0;
-  $("#barPlay").textContent = "Pause"; $("#barPlay").setAttribute("aria-pressed", "true");
+  $("#barPlay").textContent = "Pause the timeline";
   drawBars();
   race.timer = setInterval(() => { if (race.p >= D.labels.length - 1) { stopBars(); return; } race.p++; drawBars(); }, 900);
 });
