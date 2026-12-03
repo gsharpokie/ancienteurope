@@ -204,16 +204,22 @@ details.a11y a { color: var(--ink); overflow-wrap: anywhere; }
 @media (max-width: 520px) { .story { min-height: 6.3em; } }
 .detail { margin: 0; padding: .6rem .8rem; background: var(--paper); border-radius: 8px; font-size: .95rem; min-height: 3.9em; }
 input[type=range].time { width: 100%; accent-color: var(--ink); height: 1.6rem; }
+
+/* accessibility helpers */
+.skip-link { position: absolute; left: .75rem; top: -4rem; z-index: 10000; padding: .55rem .9rem; background: #111; color: #fff; border-radius: 6px; font-weight: 600; text-decoration: none; outline: 3px solid #fff; outline-offset: 0; }
+.skip-link:focus { top: .75rem; }
+main:focus { outline: none; }
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to main content</a>
 <div class="wrap">
   <header>
     <div class="kicker">By Gwen Sharp · <a href="https://x.com/gsharpokie">@gsharpokie</a></div>
     <h1>Who Settled Europe?</h1>
     <p class="lede">Three groups of people, arriving thousands of years apart. DNA from ancient skeletons shows how they spread and mixed.</p>
   </header>
-  <main class="wrap-main">
+  <main id="main" class="wrap-main" tabindex="-1">
 
   <section class="card" id="predict" aria-labelledby="predQ">
     <p class="then">By about 6500 BCE, farmers from Anatolia (today’s Turkey) had crossed into the Balkans, in southeastern Europe. Everywhere else in Europe, people lived by hunting and gathering.</p>
